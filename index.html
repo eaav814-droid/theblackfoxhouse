@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Black Fox House — Interactive Mystery Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0a0d',
+            charcoal: '#141218',
+            slatecard: '#1c1922',
+            ivory: '#f3efe6',
+            taupe: '#a59d90',
+            amberfox: '#d4a359',
+            crimsonfox: '#c94a4a',
+            emeraldfox: '#3d9970'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0a0d;
+      color: #f3efe6;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .paper-receipt {
+      background: linear-gradient(180deg, #f4efe4 0%, #e9e1d0 100%);
+      color: #1f1b16;
+    }
+    .napkin-note {
+      background: #f7f3ea;
+      color: #221d18;
+      border-left: 4px solid #d4a359;
+    }
+    .cctv-frame {
+      background: radial-gradient(circle at center, #1b221e 0%, #0d110f 100%);
+      border: 1px solid #2d3a33;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0a0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b2633;
+      border-radius: 3px;
+    }
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes logoEntrance {
+      0% { transform: scale(0.7) rotate(-18deg); opacity: 0; }
+      45% { transform: scale(1.06) rotate(360deg); opacity: 1; }
+      100% { transform: scale(1) rotate(360deg); opacity: 1; }
+    }
+    @keyframes progressFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .ring-spin {
+      animation: spinSlow 4s linear infinite;
+    }
+    .logo-spin-in {
+      animation: logoEntrance 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .splash-bar {
+      animation: progressFill 1.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .splash-hidden {
+      opacity: 0;
+      transform: translateY(-14px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+  <!-- Opening Intro Splash -->
+  <div id="introSplash" class="fixed inset-0 z-50 bg-obsidian flex flex-col items-center justify-center px-6 transition-all duration-500">
+    <div class="relative flex items-center justify-center w-36 h-36 mb-6">
+      <div class="absolute inset-0 rounded-full bg-amberfox/15 blur-2xl"></div>
+      <div class="ring-spin absolute inset-0 rounded-full border border-dashed border-amberfox/60"></div>
+      <div class="logo-spin-in w-24 h-24 rounded-full bg-[#f5f2eb] border-2 border-amberfox shadow-2xl p-2 flex items-center justify-center">
+        <img src="assets/logo.png" alt="The Black Fox House" class="w-full h-full object-contain" />
+      </div>
+    </div>
+    <p class="font-serif text-xl sm:text-2xl tracking-widest text-ivory font-bold text-center">THE BLACK FOX HOUSE</p>
+    <p id="splashStatus" class="font-mono text-xs text-amberfox tracking-wider uppercase mt-2 h-4"></p>
+    <div class="w-52 h-1 bg-white/10 rounded-full overflow-hidden mt-4">
+      <div id="splashBar" class="splash-bar h-full bg-amberfox rounded-full"></div>
+    </div>
+    <button id="skipSplashBtn" type="button" class="mt-6 text-[11px] font-mono text-taupe hover:text-ivory underline tracking-wider uppercase">Saltar / Skip</button>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <button id="brandBtn" type="button" class="flex items-center gap-2.5 text-left group">
+        <span class="w-9 h-9 rounded-full bg-[#f5f2eb] border border-amberfox/60 overflow-hidden flex items-center justify-center p-0.5 shrink-0"><img src="assets/logo.png" alt="The Black Fox House Logo" class="w-full h-full object-contain" /></span>
+        <span class="font-serif text-sm sm:text-base tracking-wide text-ivory font-semibold truncate">THE BLACK FOX HOUSE</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <div id="timerBadge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-slatecard border border-white/10 text-xs font-mono text-amberfox">
+          <span class="w-1.5 h-1.5 rounded-full bg-crimsonfox animate-pulse"></span>
+          <span id="timerText">00:00</span>
+        </div>
+
+        <div class="flex items-center bg-charcoal border border-white/10 rounded-full p-0.5 text-xs font-medium">
+          <button id="langEsBtn" type="button" class="px-2.5 py-1 rounded-full transition">ES</button>
+          <button id="langEnBtn" type="button" class="px-2.5 py-1 rounded-full transition">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main id="appRoot" class="flex-1 w-full max-w-3xl mx-auto px-4 pb-16"></main>
+
+  <!-- Modal Container -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="modalContent" class="w-full sm:max-w-lg bg-charcoal border border-white/15 rounded-t-2xl sm:rounded-2xl max-h-[88vh] overflow-y-auto p-5 shadow-2xl"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-amberfox text-obsidian text-xs font-semibold shadow-xl"></div>
+
+  <script>
+    const IMAGES = {
+      logo: "assets/logo.png",
+      hero: "assets/hero.jpg",
+      camila: "assets/camila.jpg",
+      elena: "assets/elena.jpg",
+      mateo: "assets/mateo.jpg",
+      lucas: "assets/lucas.jpg"
+    };
+
+    const COPY = {
+      es: {
+        aboutTag: "BIENVENIDO AL CLUB",
+        aboutTitle: "¿Qué es The Black Fox House?",
+        aboutText: "Un archivo digital de casos policiales e intriga para resolver en pareja, con amigos o en solitario desde tu teléfono. Cada expediente reúne sospechosos, planos y pruebas reales para que descubras quién miente.",
+        heroTag: "EXPEDIENTE PILOTO GRATIS",
+        heroTitle: "Una copa servida, cuatro coartadas y diez minutos para morir.",
+        heroSub: "Resuelve casos de intriga desde tu teléfono o computadora. Sin registros ni descargas: abre el expediente, cruza las pruebas y señala al culpable.",
+        playFreeBtn: "Abrir Caso Piloto Gratis",
+        howItWorksTitle: "Cómo funciona",
+        step1: "1. Revisa a los 4 sospechosos",
+        step2: "2. Cruza recibos, plano y registros",
+        step3: "3. Emite tu veredicto final",
+        archiveTitle: "Archivo de Expedientes",
+        case0Badge: "GRATIS • SIN REGISTRO",
+        case0Title: "La última copa en Black Fox House",
+        case0Meta: "15–20 min • Dificultad 2/5 • 34% lo resolvió",
+        case0Desc: "Viernes, 1:15 a. m. Julián Vance, socio del club, colapsa en el Salón Cava minutos después de anunciar la venta del local.",
+        case1Badge: "PRÓXIMAMENTE • $5 USD",
+        case1Title: "El silencio de la bóveda",
+        case1Meta: "45–60 min • Dificultad 4/5 • Caso Completo",
+        case1Desc: "Una subasta privada a puerta cerrada termina con una pieza desaparecida y un apagón de 90 segundos.",
+        notifyBtn: "Avísame cuando salga ($5)",
+        backHome: "← Portada",
+        caseHeaderTag: "EXPEDIENTE #00 • SALÓN CAVA",
+        caseBrief: "Viernes, 1:15 a. m. Julián Vance (48), socio capitalista de The Black Fox House, fue hallado sin vida junto a la mesa VIP del Salón Cava. Al día siguiente iba a firmar la venta del club. Solo cuatro personas estuvieron cerca entre las 11:45 p. m. y las 12:30 a. m.",
+        hintBtn: "Pista",
+        tabSuspects: "Sospechosos",
+        tabEvidence: "Evidencias",
+        tabVerdict: "Veredicto",
+        reviewedLabel: "revisadas",
+        statusUnchecked: "Sin revisar",
+        statusSuspect: "Sospechoso",
+        statusCleared: "Descartado",
+        motiveLabel: "Motivo aparente:",
+        alibiLabel: "Coartada:",
+        notesPlaceholder: "Anota aquí tus sospechas...",
+        markReviewed: "Marcar como revisada",
+        reviewedDone: "Revisada",
+        openEvidence: "Inspeccionar prueba",
+        tapHighlight: "Toca una fila para resaltarla mientras investigas",
+        verdictIntro: "Para cerrar el expediente, confirma los tres puntos de tu deducción:",
+        q1Label: "1. ¿A qué hora exacta ingirió Julián el veneno?",
+        q2Label: "2. ¿Quién cometió el crimen?",
+        q3Label: "3. ¿Cuál es la prueba clave que desmiente su coartada?",
+        submitVerdict: "Enviar Veredicto Final",
+        selectPlaceholder: "Selecciona una opción...",
+        missingFields: "Completa las tres respuestas antes de emitir el veredicto.",
+        wrongTitle: "Algo no cuadra en tu teoría",
+        solvedTitle: "¡Caso Resuelto!",
+        solvedSubtitle: "Atrapaste al culpable de The Black Fox House.",
+        shareBtn: "Copiar resultado para compartir",
+        copiedMsg: "Resultado copiado al portapapeles",
+        nextCaseCta: "Desbloquear Caso #1 ($5 USD)",
+        replayBtn: "Reiniciar expediente",
+        closeModal: "Cerrar",
+        waitlistTitle: "Caso #1 — El silencio de la bóveda ($5 USD)",
+        waitlistDesc: "Este expediente completo está en producción final. Déjanos tu correo para avisarte el día del lanzamiento con acceso anticipado.",
+        waitlistPlaceholder: "tu@correo.com",
+        waitlistSubmit: "Unirme a la lista",
+        waitlistSuccess: "¡Listo! Te avisaremos en cuanto se abra la bóveda.",
+        hintTitle: "Archivo de Pistas",
+        hintNext: "Mostrar siguiente pista",
+        noMoreHints: "Ya viste todas las pistas disponibles.",
+        timeLabel: "Tiempo:",
+        q1Options: [
+          { value: "11:46", label: "11:46 p. m. (cuando sirvieron el whisky)" },
+          { value: "12:04", label: "12:04 a. m. (al salir Elena)" },
+          { value: "12:15", label: "12:15 a. m. (10 minutos antes del colapso)" },
+          { value: "12:25", label: "12:25 a. m. (al sonar la caída)" }
+        ],
+        q3Options: [
+          { value: "whisky", label: "El ticket de barra de las 11:46 p. m. prueba que el whisky tenía veneno." },
+          { value: "napkin", label: "La servilleta pegada a las 12:08 a. m. prueba que Mateo entró al salón." },
+          { value: "espresso", label: "La caja cerró a las 11:58 p. m. y el código #04 preparó un espresso a las 12:09 a. m., entrando por la puerta de servicio." },
+          { value: "card", label: "La tarjeta de Julián a las 12:12 a. m. demuestra que Elena volvió a entrar." }
+        ],
+        solutionText: "Lucas Moretti cerró la caja a las 11:58 p. m. (mintió sobre quedarse en recepción hasta las 12:25 a. m.). A las 12:09 a. m. preparó un espresso doble en la cocina con su código #04, lo envenenó y entró al Salón Cava alrededor de las 12:14 a. m. usando la puerta de servicio de la cocina con su llave física de gerente —sin activar el lector magnético—. Julián bebió el café a las 12:15 a. m. y colapsó exactamente 10 minutos después."
+      },
+      en: {
+        aboutTag: "WELCOME TO THE CLUB",
+        aboutTitle: "What is The Black Fox House?",
+        aboutText: "A digital archive of noir mystery cases built to play on your phone or laptop—solo, on date night, or with friends. Each file gives you suspects, floorplans, and real clues to expose who is lying.",
+        heroTag: "FREE PILOT CASE",
+        heroTitle: "One poured drink, four alibis, and ten minutes to live.",
+        heroSub: "Solve noir intrigue cases right from your phone or laptop. No sign-up, no downloads: open the file, cross-check the evidence, and expose the killer.",
+        playFreeBtn: "Open Free Pilot Case",
+        howItWorksTitle: "How it works",
+        step1: "1. Review the 4 suspects",
+        step2: "2. Cross-check receipts & logs",
+        step3: "3. Submit your final verdict",
+        archiveTitle: "Case Archive",
+        case0Badge: "FREE • NO SIGN-UP",
+        case0Title: "The Last Pour at Black Fox House",
+        case0Meta: "15–20 min • Difficulty 2/5 • 34% solved it",
+        case0Desc: "Friday, 1:15 a.m. Club investor Julian Vance collapses in the Cellar Lounge minutes after announcing the sale of the venue.",
+        case1Badge: "COMING SOON • $5 USD",
+        case1Title: "Silence in the Vault",
+        case1Meta: "45–60 min • Difficulty 4/5 • Full Case",
+        case1Desc: "A private after-hours auction ends with a missing artifact and a 90-second blackout.",
+        notifyBtn: "Notify me on release ($5)",
+        backHome: "← Home",
+        caseHeaderTag: "CASE #00 • CELLAR LOUNGE",
+        caseBrief: "Friday, 1:15 a.m. Julian Vance (48), investor in The Black Fox House, was found lifeless beside the VIP table in the Cellar Lounge. He planned to sign the club's sale the next morning. Only four people were nearby between 11:45 p.m. and 12:30 a.m.",
+        hintBtn: "Hint",
+        tabSuspects: "Suspects",
+        tabEvidence: "Evidence",
+        tabVerdict: "Verdict",
+        reviewedLabel: "reviewed",
+        statusUnchecked: "Unchecked",
+        statusSuspect: "Prime Suspect",
+        statusCleared: "Cleared",
+        motiveLabel: "Apparent motive:",
+        alibiLabel: "Alibi:",
+        notesPlaceholder: "Write your detective notes...",
+        markReviewed: "Mark as reviewed",
+        reviewedDone: "Reviewed",
+        openEvidence: "Inspect evidence",
+        tapHighlight: "Tap any row to highlight it while investigating",
+        verdictIntro: "To close the file, confirm all three parts of your deduction:",
+        q1Label: "1. At what exact time did Julian drink the poison?",
+        q2Label: "2. Who is the killer?",
+        q3Label: "3. Which key piece of evidence breaks their alibi?",
+        submitVerdict: "Submit Final Verdict",
+        selectPlaceholder: "Select an option...",
+        missingFields: "Complete all three answers before submitting your verdict.",
+        wrongTitle: "Something doesn't add up",
+        solvedTitle: "Case Closed!",
+        solvedSubtitle: "You exposed the killer inside The Black Fox House.",
+        shareBtn: "Copy result to share",
+        copiedMsg: "Result copied to clipboard",
+        nextCaseCta: "Unlock Case #1 ($5 USD)",
+        replayBtn: "Reset case",
+        closeModal: "Close",
+        waitlistTitle: "Case #1 — Silence in the Vault ($5 USD)",
+        waitlistDesc: "This full-length case is in final production. Leave your email to get notified on launch day.",
+        waitlistPlaceholder: "you@email.com",
+        waitlistSubmit: "Join waitlist",
+        waitlistSuccess: "You're on the list! We'll notify you as soon as the vault opens.",
+        hintTitle: "Hint Archive",
+        hintNext: "Reveal next hint",
+        noMoreHints: "You have unlocked all available hints.",
+        timeLabel: "Time:",
+        q1Options: [
+          { value: "11:46", label: "11:46 p.m. (when the whiskey was poured)" },
+          { value: "12:04", label: "12:04 a.m. (when Elena left)" },
+          { value: "12:15", label: "12:15 a.m. (10 minutes before collapse)" },
+          { value: "12:25", label: "12:25 a.m. (when he hit the floor)" }
+        ],
+        q3Options: [
+          { value: "whisky", label: "The 11:46 p.m. bar receipt proves the whiskey was poisoned." },
+          { value: "napkin", label: "The napkin taped at 12:08 a.m. proves Mateo entered the lounge." },
+          { value: "espresso", label: "The register closed at 11:58 p.m. and Code #04 brewed an espresso at 12:09 a.m., entering via the service door." },
+          { value: "card", label: "Julian's 12:12 a.m. keycard swipe proves Elena re-entered." }
+        ],
+        solutionText: "Lucas Moretti closed the front register at 11:58 p.m. (lying about staying at reception until 12:25 a.m.). At 12:09 a.m., he brewed a double espresso in the kitchen using Code #04, poisoned it, and slipped into the Cellar Lounge around 12:14 a.m. through the kitchen service door using his physical manager key—bypassing the magnetic reader. Julian drank the espresso at 12:15 a.m. and collapsed exactly 10 minutes later."
+      }
+    };
+
+    const SUSPECTS = [
+      {
+        id: "camila",
+        name: "Camila Reyes",
+        img: IMAGES.camila,
+        role: { es: "Sommelier / Jefa de Barra (34)", en: "Head Sommelier (34)" },
+        motive: {
+          es: "Julián la acusó días atrás de desviar botellas de colección y amenazó con despedirla esa noche.",
+          en: "Julian accused her of skimming rare bottles days earlier and threatened to fire her tonight."
+        },
+        alibi: {
+          es: "«Serví el whisky Black Fox Reserve a las 11:46 p. m., subí a la oficina a hacer inventario y no volví a bajar hasta las 12:30 a. m.»",
+          en: "\"I poured the Black Fox Reserve whiskey at 11:46 p.m., went upstairs for inventory, and didn't come back down until 12:30 a.m.\""
+        }
+      },
+      {
+        id: "elena",
+        name: "Elena Frost",
+        img: IMAGES.elena,
+        role: { es: "Abogada de la venta (38)", en: "Deal Counsel (38)" },
+        motive: {
+          es: "Julián descubrió una cláusula irregular en el contrato de venta y planeaba cambiar de firma legal el lunes.",
+          en: "Julian spotted an irregular clause in the sale contract and planned to switch law firms on Monday."
+        },
+        alibi: {
+          es: "«Discutí con él en el Salón Cava de 11:52 p. m. a 12:04 a. m. y salí directo a mi auto.»",
+          en: "\"I argued with him in the Cellar Lounge from 11:52 p.m. to 12:04 a.m., then walked straight to my car.\""
+        }
+      },
+      {
+        id: "mateo",
+        name: "Mateo Navarro",
+        img: IMAGES.mateo,
+        role: { es: "Chef Ejecutivo y cofundador (41)", en: "Executive Chef & Co-founder (41)" },
+        motive: {
+          es: "La venta del club lo dejaba fuera del control creativo del menú y de su porcentaje de ganancias.",
+          en: "Selling the club stripped him of creative control over the menu and his profit share."
+        },
+        alibi: {
+          es: "«Estuve limpiando la cocina hasta las 12:07 a. m., pasé por el pasillo del sótano a dejar una nota en la puerta y regresé sin entrar.»",
+          en: "\"I cleaned the kitchen until 12:07 a.m., walked down the cellar hall to leave a note on the door, and returned without entering.\""
+        }
+      },
+      {
+        id: "lucas",
+        name: "Lucas Moretti",
+        img: IMAGES.lucas,
+        role: { es: "Gerente Nocturno (29)", en: "Night Manager (29)" },
+        motive: {
+          es: "Le debía $18,000 a Julián y la auditoría por la venta del lunes lo dejaría expuesto.",
+          en: "He owed Julian $18,000, and Monday's pre-sale audit would expose a cash discrepancy."
+        },
+        alibi: {
+          es: "«Estuve en la recepción de la planta baja cerrando la caja sin parar desde las 11:55 p. m. hasta las 12:25 a. m., cuando oí los gritos.»",
+          en: "\"I was upstairs at reception closing the register nonstop from 11:55 p.m. until 12:25 a.m., when I heard shouting.\""
+        }
+      }
+    ];
+
+    const EVIDENCE = [
+      {
+        id: "watch",
+        code: "EV-01",
+        title: { es: "Reloj Inteligente y Toxicología", en: "Smartwatch & Toxicology Brief" },
+        summary: { es: "Hora exacta del colapso y ventana del veneno.", en: "Exact collapse timestamp & poison window." },
+        type: "medical"
+      },
+      {
+        id: "doorlog",
+        code: "EV-02",
+        title: { es: "Plano 2D y Cerradura Magnética", en: "2D Floorplan & Keycard Log" },
+        summary: { es: "Accesos del Salón Cava y puerta de servicio.", en: "Cellar Lounge swipes & service door." },
+        type: "floorplan"
+      },
+      {
+        id: "table",
+        code: "EV-03",
+        title: { es: "Mesa VIP, Ticket y Servilleta", en: "VIP Table, Receipt & Napkin" },
+        summary: { es: "Lo que había sobre la mesa vs. lo facturado.", en: "What was on the table vs. what was billed." },
+        type: "scene"
+      },
+      {
+        id: "cctv",
+        code: "EV-04",
+        title: { es: "Cámaras del Pasillo Exterior", en: "Basement Hallway CCTV" },
+        summary: { es: "Movimientos entre 12:08 a. m. y 12:13 a. m.", en: "Activity between 12:08 a.m. and 12:13 a.m." },
+        type: "cctv"
+      },
+      {
+        id: "pos",
+        code: "EV-05",
+        title: { es: "Caja de Recepción y Cafetera", en: "Front Register & Espresso Log" },
+        summary: { es: "Registros digitales internos del local.", en: "Internal digital system logs." },
+        type: "logs"
+      }
+    ];
+
+    const HINTS = {
+      es: [
+        "Pista 1: Resta 10 minutos a la hora del colapso (12:25 a. m.). Ese es el momento exacto en que Julián bebió el veneno.",
+        "Pista 2: Mira la foto de la mesa VIP y compárala con el ticket de barra. El whisky está casi lleno, pero hay una taza vacía que no fue facturada.",
+        "Pista 3: Revisa a qué hora cerró realmente la caja en recepción y quién usó el código #04 en la cafetera de la cocina."
+      ],
+      en: [
+        "Hint 1: Subtract 10 minutes from the collapse time (12:25 a.m.). That is the exact moment Julian drank the poison.",
+        "Hint 2: Compare the VIP table photo with the bar receipt. The whiskey glass is nearly full, yet there is an empty cup never billed at the bar.",
+        "Hint 3: Check when the front register actually closed and who entered Code #04 on the kitchen espresso machine."
+      ]
+    };
+
+    const state = {
+      lang: "es",
+      view: "home", // "home" | "game"
+      tab: "suspects", // "suspects" | "evidence" | "verdict"
+      suspectStatus: { camila: "unchecked", elena: "unchecked", mateo: "unchecked", lucas: "unchecked" },
+      notes: { camila: "", elena: "", mateo: "", lucas: "" },
+      reviewedEvidence: {},
+      highlightedRows: {},
+      openEvidenceId: "watch",
+      hintsRevealed: 0,
+      verdict: { q1: "", q2: "", q3: "" },
+      verdictFeedback: null,
+      solved: false,
+      secondsElapsed: 0,
+      timerRunning: false
+    };
+
+    try {
+      const saved = localStorage.getItem("bfh_pilot_state_v1");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.lang) state.lang = parsed.lang;
+        if (parsed.suspectStatus) state.suspectStatus = parsed.suspectStatus;
+        if (parsed.notes) state.notes = parsed.notes;
+        if (parsed.reviewedEvidence) state.reviewedEvidence = parsed.reviewedEvidence;
+      }
+    } catch (e) {}
+
+    function saveLocal() {
+      try {
+        localStorage.setItem("bfh_pilot_state_v1", JSON.stringify({
+          lang: state.lang,
+          suspectStatus: state.suspectStatus,
+          notes: state.notes,
+          reviewedEvidence: state.reviewedEvidence
+        }));
+      } catch (e) {}
+    }
+
+    let timerInterval = null;
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      state.timerRunning = true;
+      timerInterval = setInterval(() => {
+        if (state.view === "game" && !state.solved) {
+          state.secondsElapsed += 1;
+          updateTimerUI();
+        }
+      }, 1000);
+    }
+
+    function formatTime(secs) {
+      const m = String(Math.floor(secs / 60)).padStart(2, "0");
+      const s = String(secs % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      const badge = document.getElementById("timerBadge");
+      const text = document.getElementById("timerText");
+      if (!badge || !text) return;
+      if (state.view === "game") {
+        badge.classList.remove("hidden");
+        badge.classList.add("flex");
+        text.textContent = formatTime(state.secondsElapsed);
+      } else {
+        badge.classList.add("hidden");
+        badge.classList.remove("flex");
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      setTimeout(() => box.classList.add("hidden"), 2600);
+    }
+
+    function openModal(html) {
+      const overlay = document.getElementById("modalOverlay");
+      const content = document.getElementById("modalContent");
+      content.innerHTML = html;
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById("modalOverlay");
+      overlay.classList.add("hidden");
+      overlay.classList.remove("flex");
+    }
+
+    function renderLangButtons() {
+      const esBtn = document.getElementById("langEsBtn");
+      const enBtn = document.getElementById("langEnBtn");
+      if (state.lang === "es") {
+        esBtn.className = "px-2.5 py-1 rounded-full bg-amberfox text-obsidian font-semibold transition";
+        enBtn.className = "px-2.5 py-1 rounded-full text-taupe hover:text-ivory transition";
+      } else {
+        enBtn.className = "px-2.5 py-1 rounded-full bg-amberfox text-obsidian font-semibold transition";
+        esBtn.className = "px-2.5 py-1 rounded-full text-taupe hover:text-ivory transition";
+      }
+    }
+
+    function renderHome() {
+      const t = COPY[state.lang];
+      return `
+        <section class="pt-5 space-y-6">
+          <!-- Brand Presentation Card -->
+          <div class="bg-charcoal border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+            <div class="w-16 h-16 rounded-2xl bg-[#f5f2eb] border border-amberfox/50 p-1.5 shrink-0 shadow-lg flex items-center justify-center">
+              <img src="${IMAGES.logo}" alt="The Black Fox House" class="w-full h-full object-contain" />
+            </div>
+            <div class="space-y-1">
+              <p class="text-[11px] font-mono tracking-wider uppercase text-amberfox">${t.aboutTag}</p>
+              <h2 class="font-serif text-lg sm:text-xl font-bold text-ivory">${t.aboutTitle}</h2>
+              <p class="text-xs sm:text-sm text-taupe leading-relaxed">${t.aboutText}</p>
+            </div>
+          </div>
+
+          <!-- Hero Card -->
+          <div class="relative rounded-2xl overflow-hidden border border-white/10 bg-charcoal shadow-2xl">
+            <div class="relative h-64 sm:h-80 w-full">
+              <img src="${IMAGES.hero}" alt="The Black Fox House" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-black/30"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-7 space-y-3">
+                <span class="inline-block px-2.5 py-1 rounded-full bg-amberfox/20 border border-amberfox/40 text-amberfox text-[11px] font-mono tracking-wider uppercase">${t.heroTag}</span>
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ivory leading-tight">${t.heroTitle}</h1>
+                <p class="text-sm text-taupe max-w-xl leading-relaxed">${t.heroSub}</p>
+                <div class="pt-1">
+                  <button id="startPilotBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amberfox hover:bg-amberfox/90 text-obsidian font-semibold text-sm shadow-lg transition active:scale-[0.99]">
+                    ${t.playFreeBtn}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- How it works -->
+          <div class="bg-charcoal border border-white/10 rounded-2xl p-4 sm:p-5">
+            <p class="text-xs font-mono uppercase tracking-wider text-taupe mb-3">${t.howItWorksTitle}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+              <div class="bg-slatecard/80 border border-white/5 rounded-xl p-3.5 text-ivory/90">${t.step1}</div>
+              <div class="bg-slatecard/80 border border-white/5 rounded-xl p-3.5 text-ivory/90">${t.step2}</div>
+              <div class="bg-slatecard/80 border border-white/5 rounded-xl p-3.5 text-ivory/90">${t.step3}</div>
+            </div>
+          </div>
+
+          <!-- Archive -->
+          <div class="space-y-3">
+            <h2 class="font-serif text-xl font-semibold text-ivory">${t.archiveTitle}</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Case 00 -->
+              <div class="bg-charcoal border border-amberfox/40 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                  <span class="inline-block px-2 py-0.5 rounded bg-emeraldfox/20 text-emeraldfox text-[11px] font-mono font-semibold">${t.case0Badge}</span>
+                  <h3 class="font-serif text-lg font-bold text-ivory">${t.case0Title}</h3>
+                  <p class="text-xs font-mono text-amberfox">${t.case0Meta}</p>
+                  <p class="text-sm text-taupe leading-relaxed">${t.case0Desc}</p>
+                </div>
+                <button id="openCase0Btn" type="button" class="w-full py-2.5 rounded-xl bg-amberfox text-obsidian font-semibold text-sm hover:bg-amberfox/90 transition">
+                  ${t.playFreeBtn}
+                </button>
+              </div>
+
+              <!-- Case 01 -->
+              <div class="bg-charcoal border border-white/10 rounded-2xl p-5 flex flex-col justify-between space-y-4 opacity-90">
+                <div class="space-y-2">
+                  <span class="inline-block px-2 py-0.5 rounded bg-white/10 text-taupe text-[11px] font-mono font-semibold">${t.case1Badge}</span>
+                  <h3 class="font-serif text-lg font-bold text-ivory">${t.case1Title}</h3>
+                  <p class="text-xs font-mono text-taupe">${t.case1Meta}</p>
+                  <p class="text-sm text-taupe leading-relaxed">${t.case1Desc}</p>
+                </div>
+                <button id="openWaitlistBtn" type="button" class="w-full py-2.5 rounded-xl bg-slatecard border border-white/15 text-ivory font-medium text-sm hover:border-amberfox/50 transition">
+                  ${t.notifyBtn}
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderEvidenceDetail(evId) {
+      const L = state.lang;
+      const hi = (key) => state.highlightedRows[key] ? "bg-amberfox/20 border-l-2 border-amberfox text-ivory" : "hover:bg-white/5";
+
+      if (evId === "watch") {
+        return `
+          <div class="space-y-3 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-obsidian border border-white/10 rounded-xl p-4 space-y-1.5">
+                <p class="text-xs font-mono text-amberfox uppercase">${L === "es" ? "Registro Biométrico" : "Biometric Log"}</p>
+                <p class="font-mono text-lg font-bold text-ivory">12:25:04 a. m.</p>
+                <p class="text-taupe text-xs leading-relaxed">${L === "es" ? "El reloj inteligente de Julián registra caída brusca de pulso e impacto contra el suelo." : "Julian's smartwatch logs a sudden heart-rate drop and fall impact."}</p>
+              </div>
+              <div class="bg-obsidian border border-white/10 rounded-xl p-4 space-y-1.5">
+                <p class="text-xs font-mono text-crimsonfox uppercase">${L === "es" ? "Toxicología Preliminar" : "Toxicology Brief"}</p>
+                <p class="font-mono text-lg font-bold text-ivory">${L === "es" ? "10 min exactos" : "10 min exact"}</p>
+                <p class="text-taupe text-xs leading-relaxed">${L === "es" ? "Alcaloide líquido de acción rápida. Produce paro exactamente 10 minutos después de ingerirse." : "Fast-acting liquid alkaloid. Causes collapse exactly 10 minutes after ingestion."}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (evId === "doorlog") {
+        const rows = [
+          { k: "d1", time: "11:45 p. m.", card: "#02 — Camila Reyes", action: L === "es" ? "ENTRADA" : "ENTRY" },
+          { k: "d2", time: "11:49 p. m.", card: "#02 — Camila Reyes", action: L === "es" ? "SALIDA" : "EXIT" },
+          { k: "d3", time: "11:52 p. m.", card: "#07 — Elena Frost", action: L === "es" ? "ENTRADA" : "ENTRY" },
+          { k: "d4", time: "12:04 a. m.", card: "#07 — Elena Frost", action: L === "es" ? "SALIDA" : "EXIT" },
+          { k: "d5", time: "12:12 a. m.", card: "#01 — Julián Vance", action: L === "es" ? "ENTRADA (?)" : "ENTRY (?)" },
+          { k: "d6", time: "12:28 a. m.", card: "#04 — Lucas Moretti", action: L === "es" ? "ENTRADA (emergencia)" : "ENTRY (emergency)" }
+        ];
+        return `
+          <div class="space-y-4 text-sm">
+            <!-- 2D Floorplan SVG -->
+            <div class="bg-obsidian border border-white/10 rounded-xl p-3">
+              <p class="text-[11px] font-mono text-taupe mb-2 uppercase">${L === "es" ? "Plano 2D — Sótano Black Fox House" : "2D Floorplan — Black Fox House Basement"}</p>
+              <svg viewBox="0 0 420 190" class="w-full h-auto rounded-lg bg-[#0d0c10] border border-white/5">
+                <!-- Rooms -->
+                <rect x="16" y="18" width="160" height="150" rx="6" fill="#17141d" stroke="#d4a359" stroke-width="1.5"/>
+                <text x="96" y="42" fill="#f3efe6" font-size="11" font-weight="bold" text-anchor="middle">${L === "es" ? "SALÓN CAVA" : "CELLAR LOUNGE"}</text>
+                <rect x="64" y="72" width="64" height="44" rx="4" fill="#25202e" stroke="#a59d90" stroke-width="1"/>
+                <text x="96" y="98" fill="#d4a359" font-size="9" text-anchor="middle">VIP TABLE</text>
+
+                <!-- Hallway -->
+                <rect x="176" y="55" width="90" height="75" fill="#111015" stroke="#3a3545" stroke-width="1"/>
+                <text x="221" y="96" fill="#a59d90" font-size="9" text-anchor="middle">${L === "es" ? "PASILLO" : "HALLWAY"}</text>
+
+                <!-- Kitchen -->
+                <rect x="266" y="18" width="138" height="150" rx="6" fill="#17141d" stroke="#5b5468" stroke-width="1.5"/>
+                <text x="335" y="42" fill="#f3efe6" font-size="11" font-weight="bold" text-anchor="middle">${L === "es" ? "COCINA" : "KITCHEN"}</text>
+                <rect x="295" y="112" width="80" height="34" rx="4" fill="#231f2b" stroke="#5b5468" stroke-width="1"/>
+                <text x="335" y="133" fill="#a59d90" font-size="8.5" text-anchor="middle">${L === "es" ? "CAFETERA" : "ESPRESSO"}</text>
+
+                <!-- Magnetic Door -->
+                <line x1="176" y1="78" x2="176" y2="108" stroke="#3d9970" stroke-width="4"/>
+                <text x="176" y="148" fill="#3d9970" font-size="8" text-anchor="middle">${L === "es" ? "Lector Magnético" : "Keycard Reader"}</text>
+
+                <!-- Service Door Bypass -->
+                <path d="M 150 18 L 150 6 L 290 6 L 290 18" fill="none" stroke="#c94a4a" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle cx="220" cy="6" r="3" fill="#c94a4a"/>
+                <text x="220" y="31" fill="#c94a4a" font-size="8" font-weight="bold" text-anchor="middle">${L === "es" ? "Puerta de servicio (solo llave física)" : "Service door (physical key only)"}</text>
+              </svg>
+            </div>
+
+            <!-- Interactive Keycard Log -->
+            <div class="bg-obsidian border border-white/10 rounded-xl overflow-hidden">
+              <div class="px-3.5 py-2 bg-slatecard/60 border-b border-white/10 flex items-center justify-between">
+                <span class="text-xs font-mono text-amberfox">${L === "es" ? "LOG CERRADURA MAGNÉTICA" : "KEYCARD ACCESS LOG"}</span>
+                <span class="text-[11px] text-taupe">${COPY[L].tapHighlight}</span>
+              </div>
+              <div class="divide-y divide-white/5 font-mono text-xs">
+                ${rows.map(r => `
+                  <button type="button" data-row="${r.k}" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left transition ${hi(r.k)}">
+                    <span class="text-amberfox">${r.time}</span>
+                    <span class="text-ivory/90">${r.card}</span>
+                    <span class="text-taupe">${r.action}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (evId === "table") {
+        return `
+          <div class="space-y-3 text-sm">
+            <div class="rounded-xl overflow-hidden border border-white/10">
+              <img src="${IMAGES.hero}" alt="VIP Table" class="w-full h-44 object-cover" />
+              <div class="p-3 bg-obsidian text-xs text-taupe">
+                ${L === "es" ? "Foto de la mesa VIP: el vaso de whisky está casi lleno, pero junto a él hay una taza de espresso completamente vacía." : "VIP Table photo: the whiskey glass is nearly full, yet beside it sits a completely empty espresso cup."}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="paper-receipt rounded-xl p-4 font-mono text-xs space-y-1.5 shadow">
+                <p class="font-bold text-center border-b border-black/20 pb-1">THE BLACK FOX HOUSE — BAR POS</p>
+                <p>${L === "es" ? "Hora:" : "Time:"} 11:46 p. m.</p>
+                <p>${L === "es" ? "Mesa:" : "Table:"} VIP Salón Cava</p>
+                <p>1x Black Fox Reserve ..... $28.00</p>
+                <p class="pt-1 border-t border-black/20 font-bold">${L === "es" ? "Servido por: C. Reyes" : "Server: C. Reyes"}</p>
+                <p class="text-[10px] text-red-800 font-semibold">${L === "es" ? "* No figuran cafés en el sistema" : "* No coffee items billed"}</p>
+              </div>
+
+              <div class="napkin-note rounded-xl p-4 space-y-2 shadow flex flex-col justify-center">
+                <p class="text-[10px] font-mono uppercase tracking-wider text-amber-800">${L === "es" ? "Servilleta sobre la mesa" : "Napkin found on table"}</p>
+                <p class="font-serif italic text-base">«${L === "es" ? "No firmes mañana sin hablar primero. — M." : "Don't sign tomorrow before talking to me. — M."}»</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (evId === "cctv") {
+        return `
+          <div class="space-y-3 text-xs font-mono">
+            <div class="cctv-frame rounded-xl p-3.5 space-y-1.5">
+              <div class="flex justify-between text-emerald-400"><span>CAM-03 • ${L === "es" ? "PASILLO SÓTANO" : "BASEMENT HALL"}</span><span>12:08 a. m.</span></div>
+              <p class="text-ivory/90 font-sans text-sm">${L === "es" ? "Mateo Navarro camina hasta la puerta del Salón Cava, pega una servilleta doblada en la manija y regresa hacia la cocina a las 12:10 a. m. sin abrir la puerta." : "Mateo Navarro walks to the Cellar Lounge door, tapes a folded napkin to the handle, and heads back to the kitchen at 12:10 a.m. without entering."}</p>
+            </div>
+            <div class="cctv-frame rounded-xl p-3.5 space-y-1.5">
+              <div class="flex justify-between text-emerald-400"><span>CAM-03 • ${L === "es" ? "PASILLO SÓTANO" : "BASEMENT HALL"}</span><span>12:11 a. m.</span></div>
+              <p class="text-ivory/90 font-sans text-sm">${L === "es" ? "Julián Vance abre la puerta desde adentro, toma la servilleta y la puerta se cierra a su espalda. A las 12:12 a. m. pasa su tarjeta #01 para volver a entrar." : "Julian Vance opens the door from inside, grabs the napkin, and the door latches behind him. At 12:12 a.m. he swipes Card #01 to re-enter."}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      if (evId === "pos") {
+        const rows = [
+          { k: "p1", sys: L === "es" ? "CAJA RECEPCIÓN" : "FRONT REGISTER", time: "11:58 p. m.", detail: L === "es" ? "Cierre automático completado ($0 pendientes)" : "Auto-close completed ($0 pending)" },
+          { k: "p2", sys: L === "es" ? "CAFETERA COCINA" : "KITCHEN ESPRESSO", time: "12:09 a. m.", detail: L === "es" ? "1x Espresso Doble — Código #04 (L. Moretti)" : "1x Double Espresso — Code #04 (L. Moretti)" }
+        ];
+        return `
+          <div class="bg-obsidian border border-white/10 rounded-xl overflow-hidden">
+            <div class="px-3.5 py-2 bg-slatecard/60 border-b border-white/10 flex items-center justify-between">
+              <span class="text-xs font-mono text-amberfox">${L === "es" ? "REGISTROS DEL SISTEMA" : "SYSTEM LOGS"}</span>
+              <span class="text-[11px] text-taupe">${COPY[L].tapHighlight}</span>
+            </div>
+            <div class="divide-y divide-white/5 font-mono text-xs">
+              ${rows.map(r => `
+                <button type="button" data-row="${r.k}" class="w-full p-3.5 text-left space-y-1 transition ${hi(r.k)}">
+                  <div class="flex justify-between">
+                    <span class="text-taupe">${r.sys}</span>
+                    <span class="text-amberfox font-semibold">${r.time}</span>
+                  </div>
+                  <p class="text-ivory font-sans text-sm">${r.detail}</p>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    function renderGame() {
+      const L = state.lang;
+      const t = COPY[L];
+      const reviewedCount = Object.values(state.reviewedEvidence).filter(Boolean).length;
+
+      const tabBtnClass = (name) => state.tab === name
+        ? "flex-1 py-2.5 text-xs sm:text-sm font-semibold rounded-xl bg-amberfox text-obsidian transition"
+        : "flex-1 py-2.5 text-xs sm:text-sm font-medium rounded-xl text-taupe hover:text-ivory transition";
+
+      let bodyHtml = "";
+
+      if (state.tab === "suspects") {
+        bodyHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${SUSPECTS.map(s => {
+              const st = state.suspectStatus[s.id];
+              const borderClass = st === "suspect" ? "border-crimsonfox/70" : st === "cleared" ? "border-emeraldfox/50 opacity-75" : "border-white/10";
+              return `
+                <div class="bg-charcoal border ${borderClass} rounded-2xl overflow-hidden flex flex-col">
+                  <div class="flex items-center gap-3.5 p-4 border-b border-white/5">
+                    <img src="${s.img}" alt="${s.name}" class="w-16 h-16 rounded-xl object-cover border border-white/10 shrink-0" />
+                    <div class="min-w-0">
+                      <h3 class="font-serif text-base font-bold text-ivory truncate">${s.name}</h3>
+                      <p class="text-xs text-amberfox">${s.role[L]}</p>
+                    </div>
+                  </div>
+                  <div class="p-4 space-y-2.5 text-xs flex-1">
+                    <p class="text-taupe leading-relaxed"><strong class="text-ivory/90">${t.motiveLabel}</strong> ${s.motive[L]}</p>
+                    <p class="text-ivory/85 leading-relaxed bg-obsidian/70 p-2.5 rounded-lg border border-white/5 italic">${s.alibi[L]}</p>
+                    <div class="flex gap-1.5 pt-1">
+                      <button type="button" data-suspect="${s.id}" data-status="unchecked" class="flex-1 py-1.5 rounded-lg border text-[11px] font-medium transition ${st === "unchecked" ? "bg-white/15 border-white/30 text-ivory" : "border-white/10 text-taupe"}">${t.statusUnchecked}</button>
+                      <button type="button" data-suspect="${s.id}" data-status="suspect" class="flex-1 py-1.5 rounded-lg border text-[11px] font-medium transition ${st === "suspect" ? "bg-crimsonfox/25 border-crimsonfox text-red-200" : "border-white/10 text-taupe"}">${t.statusSuspect}</button>
+                      <button type="button" data-suspect="${s.id}" data-status="cleared" class="flex-1 py-1.5 rounded-lg border text-[11px] font-medium transition ${st === "cleared" ? "bg-emeraldfox/25 border-emeraldfox text-emerald-200" : "border-white/10 text-taupe"}">${t.statusCleared}</button>
+                    </div>
+                    <textarea data-note="${s.id}" rows="2" placeholder="${t.notesPlaceholder}" class="w-full mt-1 bg-obsidian border border-white/10 rounded-lg p-2 text-xs text-ivory placeholder-taupe/60 focus:outline-none focus:border-amberfox/60">${state.notes[s.id] || ""}</textarea>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (state.tab === "evidence") {
+        bodyHtml = `
+          <div class="space-y-3">
+            ${EVIDENCE.map(ev => {
+              const isOpen = state.openEvidenceId === ev.id;
+              const isDone = !!state.reviewedEvidence[ev.id];
+              return `
+                <div class="bg-charcoal border ${isOpen ? "border-amberfox/50" : "border-white/10"} rounded-2xl overflow-hidden">
+                  <button type="button" data-toggle-ev="${ev.id}" class="w-full p-4 flex items-center justify-between gap-3 text-left">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amberfox/15 text-amberfox">${ev.code}</span>
+                        ${isDone ? `<span class="text-[11px] font-mono text-emeraldfox">✓ ${t.reviewedDone}</span>` : ""}
+                      </div>
+                      <h3 class="font-serif text-base font-bold text-ivory mt-1">${ev.title[L]}</h3>
+                      <p class="text-xs text-taupe">${ev.summary[L]}</p>
+                    </div>
+                    <span class="text-taupe text-lg shrink-0">${isOpen ? "−" : "+"}</span>
+                  </button>
+                  ${isOpen ? `
+                    <div class="px-4 pb-4 space-y-3 border-t border-white/5 pt-3">
+                      ${renderEvidenceDetail(ev.id)}
+                      <div class="flex justify-end pt-1">
+                        <button type="button" data-mark-ev="${ev.id}" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border transition ${isDone ? "bg-emeraldfox/20 border-emeraldfox text-emerald-200" : "bg-slatecard border-white/15 text-ivory hover:border-amberfox/50"}">
+                          ${isDone ? `✓ ${t.reviewedDone}` : t.markReviewed}
+                        </button>
+                      </div>
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (state.tab === "verdict") {
+        if (state.solved) {
+          bodyHtml = `
+            <div class="bg-charcoal border border-emeraldfox/50 rounded-2xl p-5 sm:p-6 space-y-4">
+              <div class="space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emeraldfox/20 text-emeraldfox text-xs font-mono font-semibold">${t.timeLabel} ${formatTime(state.secondsElapsed)}</span>
+                <h2 class="font-serif text-2xl font-bold text-ivory">${t.solvedTitle}</h2>
+                <p class="text-sm text-amberfox">${t.solvedSubtitle}</p>
+              </div>
+              <p class="text-sm text-ivory/90 leading-relaxed bg-obsidian/70 p-4 rounded-xl border border-white/10">${t.solutionText}</p>
+              <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <button id="shareResultBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-amberfox text-obsidian font-semibold text-sm hover:bg-amberfox/90 transition">${t.shareBtn}</button>
+                <button id="nextCaseFromWinBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-slatecard border border-amberfox/40 text-ivory font-semibold text-sm hover:bg-white/10 transition">${t.nextCaseCta}</button>
+              </div>
+              <div class="text-center pt-1">
+                <button id="replayBtn" type="button" class="text-xs text-taupe underline hover:text-ivory">${t.replayBtn}</button>
+              </div>
+            </div>
+          `;
+        } else {
+          bodyHtml = `
+            <form id="verdictForm" class="bg-charcoal border border-white/10 rounded-2xl p-5 space-y-4">
+              <p class="text-sm text-taupe">${t.verdictIntro}</p>
+
+              <div class="space-y-1.5">
+                <label class="block text-xs font-semibold text-ivory">${t.q1Label}</label>
+                <select id="q1Select" class="w-full bg-obsidian border border-white/15 rounded-xl p-3 text-sm text-ivory focus:outline-none focus:border-amberfox">
+                  <option value="">${t.selectPlaceholder}</option>
+                  ${t.q1Options.map(o => `<option value="${o.value}" ${state.verdict.q1 === o.value ? "selected" : ""}>${o.label}</option>`).join("")}
+                </select>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="block text-xs font-semibold text-ivory">${t.q2Label}</label>
+                <select id="q2Select" class="w-full bg-obsidian border border-white/15 rounded-xl p-3 text-sm text-ivory focus:outline-none focus:border-amberfox">
+                  <option value="">${t.selectPlaceholder}</option>
+                  ${SUSPECTS.map(s => `<option value="${s.id}" ${state.verdict.q2 === s.id ? "selected" : ""}>${s.name} — ${s.role[L]}</option>`).join("")}
+                </select>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="block text-xs font-semibold text-ivory">${t.q3Label}</label>
+                <select id="q3Select" class="w-full bg-obsidian border border-white/15 rounded-xl p-3 text-sm text-ivory focus:outline-none focus:border-amberfox">
+                  <option value="">${t.selectPlaceholder}</option>
+                  ${t.q3Options.map(o => `<option value="${o.value}" ${state.verdict.q3 === o.value ? "selected" : ""}>${o.label}</option>`).join("")}
+                </select>
+              </div>
+
+              ${state.verdictFeedback ? `
+                <div class="p-3.5 rounded-xl bg-crimsonfox/15 border border-crimsonfox/40 text-xs text-red-200 space-y-1">
+                  <p class="font-semibold">${t.wrongTitle}</p>
+                  <p>${state.verdictFeedback}</p>
+                </div>
+              ` : ""}
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-amberfox text-obsidian font-semibold text-sm hover:bg-amberfox/90 transition">
+                ${t.submitVerdict}
+              </button>
+            </form>
+          `;
+        }
+      }
+
+      return `
+        <section class="pt-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <button id="backHomeBtn" type="button" class="text-xs text-taupe hover:text-ivory transition">${t.backHome}</button>
+            <button id="openHintBtn" type="button" class="px-3 py-1 rounded-full bg-slatecard border border-amberfox/30 text-amberfox text-xs font-medium hover:bg-amberfox/15 transition">
+              💡 ${t.hintBtn} (${state.hintsRevealed}/3)
+            </button>
+          </div>
+
+          <!-- Briefing -->
+          <div class="bg-charcoal border border-white/10 rounded-2xl p-4 space-y-1.5">
+            <p class="text-[11px] font-mono text-amberfox uppercase tracking-wider">${t.caseHeaderTag}</p>
+            <h1 class="font-serif text-xl font-bold text-ivory">${t.case0Title}</h1>
+            <p class="text-xs sm:text-sm text-taupe leading-relaxed">${t.caseBrief}</p>
+          </div>
+
+          <!-- Segmented Tabs -->
+          <div class="flex gap-1.5 p-1 bg-charcoal border border-white/10 rounded-2xl">
+            <button type="button" data-tab="suspects" class="${tabBtnClass("suspects")}">${t.tabSuspects} (4)</button>
+            <button type="button" data-tab="evidence" class="${tabBtnClass("evidence")}">${t.tabEvidence} (${reviewedCount}/5)</button>
+            <button type="button" data-tab="verdict" class="${tabBtnClass("verdict")}">${t.tabVerdict}</button>
+          </div>
+
+          ${bodyHtml}
+        </section>
+      `;
+    }
+
+    function openHintModal() {
+      const L = state.lang;
+      const t = COPY[L];
+      const list = HINTS[L].slice(0, state.hintsRevealed);
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-lg font-bold text-ivory">${t.hintTitle}</h3>
+            <button type="button" id="closeModalBtn" class="text-xs text-taupe hover:text-ivory">${t.closeModal}</button>
+          </div>
+          <div class="space-y-2.5">
+            ${list.length === 0 ? `<p class="text-sm text-taupe">${L === "es" ? "Aún no has pedido pistas." : "No hints revealed yet."}</p>` : list.map(h => `<div class="p-3 rounded-xl bg-obsidian border border-amberfox/30 text-xs sm:text-sm text-ivory/90">${h}</div>`).join("")}
+          </div>
+          ${state.hintsRevealed < 3 ? `
+            <button type="button" id="revealHintBtn" class="w-full py-2.5 rounded-xl bg-amberfox text-obsidian font-semibold text-sm">${t.hintNext}</button>
+          ` : `<p class="text-xs text-taupe text-center">${t.noMoreHints}</p>`}
+        </div>
+      `);
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      const revBtn = document.getElementById("revealHintBtn");
+      if (revBtn) {
+        revBtn.addEventListener("click", () => {
+          state.hintsRevealed += 1;
+          openHintModal();
+          render();
+        });
+      }
+    }
+
+    function openWaitlistModal() {
+      const t = COPY[state.lang];
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-lg font-bold text-ivory">${t.waitlistTitle}</h3>
+            <button type="button" id="closeModalBtn" class="text-xs text-taupe hover:text-ivory">${t.closeModal}</button>
+          </div>
+          <p class="text-sm text-taupe leading-relaxed">${t.waitlistDesc}</p>
+          <form id="waitlistForm" class="space-y-3">
+            <input id="waitlistEmail" type="email" required placeholder="${t.waitlistPlaceholder}" class="w-full bg-obsidian border border-white/15 rounded-xl p-3 text-sm text-ivory placeholder-taupe/60 focus:outline-none focus:border-amberfox" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-amberfox text-obsidian font-semibold text-sm">${t.waitlistSubmit}</button>
+          </form>
+        </div>
+      `);
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      document.getElementById("waitlistForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        closeModal();
+        showToast(t.waitlistSuccess);
+      });
+    }
+
+    function render() {
+      renderLangButtons();
+      updateTimerUI();
+      const root = document.getElementById("appRoot");
+      root.innerHTML = state.view === "home" ? renderHome() : renderGame();
+      attachListeners();
+    }
+
+    function attachListeners() {
+      const startBtn = document.getElementById("startPilotBtn");
+      if (startBtn) startBtn.addEventListener("click", () => { state.view = "game"; startTimer(); render(); });
+
+      const case0Btn = document.getElementById("openCase0Btn");
+      if (case0Btn) case0Btn.addEventListener("click", () => { state.view = "game"; startTimer(); render(); });
+
+      const waitBtn = document.getElementById("openWaitlistBtn");
+      if (waitBtn) waitBtn.addEventListener("click", openWaitlistModal);
+
+      const backBtn = document.getElementById("backHomeBtn");
+      if (backBtn) backBtn.addEventListener("click", () => { state.view = "home"; render(); });
+
+      const hintBtn = document.getElementById("openHintBtn");
+      if (hintBtn) hintBtn.addEventListener("click", openHintModal);
+
+      document.querySelectorAll("[data-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.tab = btn.getAttribute("data-tab");
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-suspect]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-suspect");
+          const st = btn.getAttribute("data-status");
+          state.suspectStatus[id] = st;
+          saveLocal();
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-note]").forEach(area => {
+        area.addEventListener("input", () => {
+          const id = area.getAttribute("data-note");
+          state.notes[id] = area.value;
+          saveLocal();
+        });
+      });
+
+      document.querySelectorAll("[data-toggle-ev]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-toggle-ev");
+          state.openEvidenceId = state.openEvidenceId === id ? null : id;
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-mark-ev]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-mark-ev");
+          state.reviewedEvidence[id] = !state.reviewedEvidence[id];
+          saveLocal();
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-row]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.getAttribute("data-row");
+          state.highlightedRows[k] = !state.highlightedRows[k];
+          render();
+        });
+      });
+
+      const form = document.getElementById("verdictForm");
+      if (form) {
+        const q1El = document.getElementById("q1Select");
+        const q2El = document.getElementById("q2Select");
+        const q3El = document.getElementById("q3Select");
+        q1El.addEventListener("change", () => { state.verdict.q1 = q1El.value; });
+        q2El.addEventListener("change", () => { state.verdict.q2 = q2El.value; });
+        q3El.addEventListener("change", () => { state.verdict.q3 = q3El.value; });
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const L = state.lang;
+          const t = COPY[L];
+          const { q1, q2, q3 } = state.verdict;
+          if (!q1 || !q2 || !q3) {
+            state.verdictFeedback = t.missingFields;
+            render();
+            return;
+          }
+          if (q1 === "12:15" && q2 === "lucas" && q3 === "espresso") {
+            state.solved = true;
+            state.verdictFeedback = null;
+            render();
+            return;
+          }
+          if (q1 !== "12:15") {
+            state.verdictFeedback = L === "es"
+              ? "Revisa la Evidencia 01: el colapso fue a las 12:25 a. m. y el veneno actúa en 10 minutos exactos."
+              : "Check Evidence 01: the collapse happened at 12:25 a.m. and the poison takes exactly 10 minutes.";
+          } else if (q2 !== "lucas") {
+            state.verdictFeedback = L === "es"
+              ? "La hora es correcta, pero ese sospechoso no estuvo libre ni tuvo cómo entrar tras las 12:04 a. m. Revisa los registros internos (EV-05)."
+              : "Your timestamp is right, but that suspect couldn't have slipped in after 12:04 a.m. Check the internal logs (EV-05).";
+          } else {
+            state.verdictFeedback = L === "es"
+              ? "Acertaste la hora y al culpable, pero la prueba clave que destruye su coartada está en EV-05 y el plano de EV-02."
+              : "Right time and right killer, but the key proof breaking his alibi is in EV-05 and the EV-02 floorplan.";
+          }
+          render();
+        });
+      }
+
+      const shareBtn = document.getElementById("shareResultBtn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", () => {
+          const L = state.lang;
+          const text = L === "es"
+            ? `Resolví "La última copa en Black Fox House" en ${formatTime(state.secondsElapsed)}. ¿Puedes atrapar al culpable? theblackfoxhouse.com`
+            : `I solved "The Last Pour at Black Fox House" in ${formatTime(state.secondsElapsed)}. Can you catch the killer? theblackfoxhouse.com`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(() => {});
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+          showToast(COPY[L].copiedMsg);
+        });
+      }
+
+      const nextCaseBtn = document.getElementById("nextCaseFromWinBtn");
+      if (nextCaseBtn) nextCaseBtn.addEventListener("click", openWaitlistModal);
+
+      const replayBtn = document.getElementById("replayBtn");
+      if (replayBtn) {
+        replayBtn.addEventListener("click", () => {
+          state.solved = false;
+          state.secondsElapsed = 0;
+          state.verdict = { q1: "", q2: "", q3: "" };
+          state.verdictFeedback = null;
+          state.tab = "suspects";
+          render();
+        });
+      }
+    }
+
+    document.getElementById("brandBtn").addEventListener("click", () => {
+      state.view = "home";
+      render();
+    });
+    document.getElementById("langEsBtn").addEventListener("click", () => {
+      state.lang = "es";
+      saveLocal();
+      render();
+    });
+    document.getElementById("langEnBtn").addEventListener("click", () => {
+      state.lang = "en";
+      saveLocal();
+      render();
+    });
+    document.getElementById("modalOverlay").addEventListener("click", (e) => {
+      if (e.target.id === "modalOverlay") closeModal();
+    });
+
+    let splashTimeout1 = null;
+    let splashTimeout2 = null;
+    function dismissSplash() {
+      const splash = document.getElementById("introSplash");
+      if (!splash) return;
+      if (splashTimeout1) clearTimeout(splashTimeout1);
+      if (splashTimeout2) clearTimeout(splashTimeout2);
+      splash.classList.add("splash-hidden");
+      setTimeout(() => splash.classList.add("hidden"), 520);
+    }
+
+    function runSplash() {
+      const splash = document.getElementById("introSplash");
+      const status = document.getElementById("splashStatus");
+      const bar = document.getElementById("splashBar");
+      if (!splash || !status || !bar) return;
+      splash.classList.remove("hidden", "splash-hidden");
+      bar.classList.remove("splash-bar");
+      void bar.offsetWidth;
+      bar.classList.add("splash-bar");
+      status.textContent = state.lang === "es" ? "CARGANDO ARCHIVO CONFIDENCIAL..." : "LOADING CLASSIFIED ARCHIVE...";
+      splashTimeout1 = setTimeout(() => {
+        status.textContent = state.lang === "es" ? "DESSELLANDO EXPEDIENTE #00..." : "UNSEALING CASE FILE #00...";
+      }, 900);
+      splashTimeout2 = setTimeout(dismissSplash, 1850);
+    }
+
+    document.getElementById("skipSplashBtn").addEventListener("click", dismissSplash);
+    document.getElementById("introSplash").addEventListener("click", (e) => {
+      if (e.target.id === "introSplash") dismissSplash();
+    });
+
+    render();
+    runSplash();
+  </script>
+</body>
+</html>
