@@ -1011,26 +1011,33 @@
         submitBtn.disabled = true;
         submitBtn.textContent = t.waitlistSending;
 
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+
         try {
-          const res = await fetch("https://formsubmit.co/ajax/blackfoxhouse.contacto@gmail.com", {
+          const res = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
               "Accept": "application/json"
             },
+            signal: controller.signal,
             body: JSON.stringify({
+              access_key: "799aad2a-567f-49c3-bcd6-8ce682614546",
+              subject: "Nueva solicitud lista de espera - Black Fox House (Caso #1)",
+              from_name: "Black Fox House",
               email: email,
               idioma: state.lang.toUpperCase(),
-              caso: "Caso #1 - El silencio de la boveda ($5 USD)",
-              _subject: "Nueva solicitud lista de espera - Black Fox House (Caso #1)",
-              _captcha: "false",
-              _template: "table"
+              caso: "Caso #1 - El silencio de la boveda ($5 USD)"
             })
           });
-          if (!res.ok) throw new Error("HTTP " + res.status);
+          clearTimeout(timer);
+          const data = await res.json();
+          if (!res.ok || !data.success) throw new Error(data.message || "Error");
           closeModal();
           showToast(t.waitlistSuccess);
         } catch (err) {
+          clearTimeout(timer);
           submitBtn.disabled = false;
           submitBtn.textContent = t.waitlistSubmit;
           showToast(t.waitlistError);
