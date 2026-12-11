@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Black Fox House — Interactive Mystery Club</title>
+  <meta name="description" content="Resuelve casos de misterio interactivos desde tu celular o laptop. Caso piloto gratis: La última copa en Black Fox House." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://blackfoxhouse.com/" />
+  <meta property="og:site_name" content="Black Fox House" />
+  <meta property="og:title" content="Black Fox House — Interactive Mystery Club" />
+  <meta property="og:description" content="Una copa servida, cuatro coartadas y diez minutos de vida. Abre el expediente gratis y descubre quién miente." />
+  <meta property="og:image" content="https://blackfoxhouse.com/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Black Fox House — Interactive Mystery Club" />
+  <meta name="twitter:description" content="Una copa servida, cuatro coartadas y diez minutos de vida. Abre el expediente gratis y descubre quién miente." />
+  <meta name="twitter:image" content="https://blackfoxhouse.com/hero.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0a0d'/%3E%3Cpath d='M16 20 L26 28 L32 22 L38 28 L48 20 L46 38 L32 48 L18 38 Z' fill='%23d4a359'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -427,7 +438,7 @@
     };
 
     const state = {
-      lang: "es",
+      lang: ((navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en"),
       view: "home", // "home" | "game"
       tab: "suspects", // "suspects" | "evidence" | "verdict"
       suspectStatus: { camila: "unchecked", elena: "unchecked", mateo: "unchecked", lucas: "unchecked" },
