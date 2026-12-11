@@ -102,6 +102,7 @@
       pointer-events: none;
     }
   </style>
+  <script data-goatcounter="https://blackfoxhouse.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
   <!-- Opening Intro Splash -->
@@ -1066,10 +1067,10 @@
 
     function attachListeners() {
       const startBtn = document.getElementById("startPilotBtn");
-      if (startBtn) startBtn.addEventListener("click", () => { state.view = "game"; startTimer(); render(); });
+      if (startBtn) startBtn.addEventListener("click", () => { state.view = "game"; startTimer(); render(); if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "/caso-piloto", title: "Abrio Caso Piloto", event: true }); });
 
       const case0Btn = document.getElementById("openCase0Btn");
-      if (case0Btn) case0Btn.addEventListener("click", () => { state.view = "game"; startTimer(); render(); });
+      if (case0Btn) case0Btn.addEventListener("click", () => { state.view = "game"; startTimer(); render(); if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "/caso-piloto", title: "Abrio Caso Piloto", event: true }); });
 
       const waitBtn = document.getElementById("openWaitlistBtn");
       if (waitBtn) waitBtn.addEventListener("click", openWaitlistModal);
