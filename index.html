@@ -214,6 +214,8 @@
         waitlistPlaceholder: "tu@correo.com",
         waitlistSubmit: "Unirme a la lista",
         waitlistSuccess: "¡Listo! Te avisaremos en cuanto se abra la bóveda.",
+        waitlistSending: "Enviando...",
+        waitlistError: "No se pudo enviar ahora. Intenta de nuevo en un momento.",
         hintTitle: "Archivo de Pistas",
         hintNext: "Mostrar siguiente pista",
         noMoreHints: "Ya viste todas las pistas disponibles.",
@@ -292,6 +294,8 @@
         waitlistPlaceholder: "you@email.com",
         waitlistSubmit: "Join waitlist",
         waitlistSuccess: "You're on the list! We'll notify you as soon as the vault opens.",
+        waitlistSending: "Sending...",
+        waitlistError: "Could not send right now. Please try again in a moment.",
         hintTitle: "Hint Archive",
         hintNext: "Reveal next hint",
         noMoreHints: "You have unlocked all available hints.",
@@ -991,16 +995,46 @@
           </div>
           <p class="text-sm text-taupe leading-relaxed">${t.waitlistDesc}</p>
           <form id="waitlistForm" class="space-y-3">
-            <input id="waitlistEmail" type="email" required placeholder="${t.waitlistPlaceholder}" class="w-full bg-obsidian border border-white/15 rounded-xl p-3 text-sm text-ivory placeholder-taupe/60 focus:outline-none focus:border-amberfox" />
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-amberfox text-obsidian font-semibold text-sm">${t.waitlistSubmit}</button>
+            <input id="waitlistEmail" name="email" type="email" required placeholder="${t.waitlistPlaceholder}" class="w-full bg-obsidian border border-white/15 rounded-xl p-3 text-sm text-ivory placeholder-taupe/60 focus:outline-none focus:border-amberfox" />
+            <button id="waitlistSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-amberfox text-obsidian font-semibold text-sm disabled:opacity-60">${t.waitlistSubmit}</button>
           </form>
         </div>
       `);
       document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-      document.getElementById("waitlistForm").addEventListener("submit", (e) => {
+      document.getElementById("waitlistForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        closeModal();
-        showToast(t.waitlistSuccess);
+        const emailInput = document.getElementById("waitlistEmail");
+        const submitBtn = document.getElementById("waitlistSubmitBtn");
+        const email = emailInput.value.trim();
+        if (!email) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = t.waitlistSending;
+
+        try {
+          const res = await fetch("https://formsubmit.co/ajax/blackfoxhouse.contacto@gmail.com", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              email: email,
+              idioma: state.lang.toUpperCase(),
+              caso: "Caso #1 - El silencio de la boveda ($5 USD)",
+              _subject: "Nueva solicitud lista de espera - Black Fox House (Caso #1)",
+              _captcha: "false",
+              _template: "table"
+            })
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          closeModal();
+          showToast(t.waitlistSuccess);
+        } catch (err) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = t.waitlistSubmit;
+          showToast(t.waitlistError);
+        }
       });
     }
 
