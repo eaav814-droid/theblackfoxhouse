@@ -438,9 +438,241 @@
       ]
     };
 
+
+    const KUNFUPAY_APPROVED = false; // Cambiar a true cuando Kunfupay apruebe la tienda
+    const KUNFUPAY_CHECKOUT_URL = "https://store.kunfupay.com/blackfoxhouse-contacto/fxyNT8o3";
+    const CASE1_ACCESS_CODE = "BOVEDA-01";
+
+    const CASE1_COPY = {
+      es: {
+        headerTag: "EXPEDIENTE #01 • BÓVEDA PRIVADA • 30–45 MIN",
+        title: "El silencio de la bóveda",
+        brief: "Durante la subasta privada de las 10:30 p. m., el reloj histórico 'El Péndulo de Ginebra' desapareció de la bóveda sellada sin activar la alarma principal. Resuelve los 3 objetivos progresivos para cerrar el caso.",
+        unlockTitle: "Desbloquear Expediente #01",
+        unlockDesc: "Ingresa tu código de acceso para abrir El silencio de la bóveda.",
+        unlockPlaceholder: "Ej: BOVEDA-01",
+        unlockBtn: "Desbloquear expediente",
+        unlockInvalid: "Código incorrecto. Verifica tu correo de compra o escribe BOVEDA-01.",
+        unlockSuccess: "¡Expediente #01 desbloqueado! Buena investigación.",
+        buyCta: "Desbloquear Caso #01 — $5 USD",
+        waitlistCta: "Reservar / Avísame ($5 USD)",
+        haveCodeBtn: "Ya tengo mi código",
+        playCase1Btn: "Jugar Expediente #01",
+        unlockedBadge: "DESBLOQUEADO",
+        objProgressLabel: "OBJETIVOS PROGRESIVOS",
+        obj1Title: "Objetivo 1 de 3 — La ventana del robo",
+        obj1Desc: "Cruza el registro de sensores de la bóveda (EV-01) con el corte eléctrico. ¿A qué hora exacta desapareció el reloj de la vitrina?",
+        obj1Options: [
+          { value: "09:58", label: "09:58 p. m. (al activarse la ronda)" },
+          { value: "10:04", label: "10:04 p. m. (al inicio del corte)" },
+          { value: "10:06", label: "10:06 p. m. (caída a 0.0 kg durante el bypass)" },
+          { value: "10:15", label: "10:15 p. m. (antes de la subasta)" }
+        ],
+        obj1Wrong: "Revisa EV-01: el corte comenzó a las 10:04 p. m., pero el sensor de peso de la vitrina cayó a 0.0 kg en un minuto exacto dentro de esa ventana.",
+        obj1Btn: "Validar Objetivo 1",
+        obj2Title: "Objetivo 2 de 3 — La coartada imposible",
+        obj2Desc: "Compara las declaraciones de los 4 sospechosos con el ticket de barra y los mensajes internos (EV-03). ¿Qué dato destruye la coartada de Bruno Castellanos?",
+        obj2Options: [
+          { value: "valeria_vino", label: "Valeria pagó su segunda copa en la barra a las 10:07 p. m." },
+          { value: "bruno_msg", label: "A las 9:57 p. m. Bruno escribió que NO había bajón eléctrico, contradiciendo su coartada de las 9:55 p. m." },
+          { value: "tomas_patio", label: "Tomás regresó del patio a las 10:11 p. m. por la puerta trasera." },
+          { value: "clara_bano", label: "Clara entró al baño del 2.º piso a las 10:19 p. m." }
+        ],
+        obj2Wrong: "Ese dato descarta a otro sospechoso, pero busca en EV-03 qué mensaje contradice directamente la excusa por la que Bruno dijo haber bajado al sótano.",
+        obj2Btn: "Validar Objetivo 2",
+        obj3Title: "Objetivo 3 de 3 — Acusación final",
+        obj3Desc: "Ya tienes la hora exacta y la coartada rota. Señala al culpable, el método técnico y la prueba física definitiva.",
+        obj3SuspectLabel: "1. ¿Quién robó el Péndulo de Ginebra?",
+        obj3MethodLabel: "2. ¿Cómo burló la seguridad sin activar la alarma?",
+        obj3MethodOptions: [
+          { value: "duplicado", label: "Con un duplicado de la tarjeta del guardia en la puerta principal." },
+          { value: "bypass", label: "Activó el bypass térmico con la llave #M-02 y reinició la cámara C-04 desde el ducto del sótano." },
+          { value: "ventana", label: "Salió por la ventana del segundo piso durante la lluvia." }
+        ],
+        obj3ProofLabel: "3. ¿Qué prueba física lo incrimina en la escena?",
+        obj3ProofOptions: [
+          { value: "ticket", label: "El recibo del Malbec Reserva en barra." },
+          { value: "pasta", label: "Pasta térmica azul en la rejilla de la bóveda + firma de retiro de llave #M-02." },
+          { value: "garita", label: "El registro de entrada de la garita trasera." }
+        ],
+        obj3Btn: "Cerrar Expediente #01",
+        obj3Wrong: "Revisa EV-04 y EV-05: el ladrón usó una llave específica de sensores y dejó un rastro químico técnico en la rejilla.",
+        solvedTitle: "¡Expediente #01 cerrado!",
+        solvedSub: "Bruno Castellanos usó la llave #M-02 y el ducto técnico del sótano para vaciar la bóveda en 4 minutos.",
+        solvedText: "A las 9:40 p. m., Bruno retiró la llave maestra de sensores #M-02. A las 9:57 p. m. confirmó por chat que no había fallas eléctricas, desmintiendo su propia coartada. A las 10:03 p. m. reinició la cámara C-04, entró por el ducto técnico del sótano, activó el bypass térmico a las 10:04 p. m. y extrajo el reloj exactamente a las 10:06 p. m., dejando pasta térmica azul en la rejilla interior."
+      },
+      en: {
+        headerTag: "CASE FILE #01 • PRIVATE VAULT • 30–45 MIN",
+        title: "The Silence of the Vault",
+        brief: "During the 10:30 p.m. private auction, the historic 'Geneva Pendulum' watch vanished from the sealed vault without triggering the main alarm. Complete all 3 progressive objectives to close the case.",
+        unlockTitle: "Unlock Case File #01",
+        unlockDesc: "Enter your access code to open The Silence of the Vault.",
+        unlockPlaceholder: "e.g. BOVEDA-01",
+        unlockBtn: "Unlock Case File",
+        unlockInvalid: "Invalid code. Check your purchase receipt or enter BOVEDA-01.",
+        unlockSuccess: "Case File #01 unlocked! Happy investigating.",
+        buyCta: "Unlock Case #01 — $5 USD",
+        waitlistCta: "Reserve / Notify Me ($5 USD)",
+        haveCodeBtn: "I have a code",
+        playCase1Btn: "Play Case File #01",
+        unlockedBadge: "UNLOCKED",
+        objProgressLabel: "PROGRESSIVE OBJECTIVES",
+        obj1Title: "Objective 1 of 3 — The Theft Window",
+        obj1Desc: "Cross-check the vault sensor log (EV-01) with the power outage. At what exact time did the display case watch vanish?",
+        obj1Options: [
+          { value: "09:58", label: "09:58 p.m. (when the patrol started)" },
+          { value: "10:04", label: "10:04 p.m. (start of the outage)" },
+          { value: "10:06", label: "10:06 p.m. (weight dropped to 0.0 kg during bypass)" },
+          { value: "10:15", label: "10:15 p.m. (right before auction)" }
+        ],
+        obj1Wrong: "Check EV-01: the outage began at 10:04 p.m., but the display weight sensor dropped to 0.0 kg at a specific minute inside that window.",
+        obj1Btn: "Verify Objective 1",
+        obj2Title: "Objective 2 of 3 — The Broken Alibi",
+        obj2Desc: "Compare the 4 suspect statements with the bar receipt and internal chat (EV-03). Which fact shatters Bruno Castellanos's alibi?",
+        obj2Options: [
+          { value: "valeria_vino", label: "Valeria paid for her second glass at the bar at 10:07 p.m." },
+          { value: "bruno_msg", label: "At 9:57 p.m. Bruno texted there was NO power dip, contradicting his 9:55 p.m. alibi." },
+          { value: "tomas_patio", label: "Tomás returned from the back patio at 10:11 p.m. via the rear door." },
+          { value: "clara_bano", label: "Clara entered the 2nd-floor restroom at 10:19 p.m." }
+        ],
+        obj2Wrong: "That detail clears someone else—look in EV-03 for the message directly contradicting why Bruno claimed he went to the basement.",
+        obj2Btn: "Verify Objective 2",
+        obj3Title: "Objective 3 of 3 — Final Accusation",
+        obj3Desc: "You have the exact timestamp and the broken alibi. Name the culprit, the technical method, and the physical evidence.",
+        obj3SuspectLabel: "1. Who stole the Geneva Pendulum?",
+        obj3MethodLabel: "2. How did they bypass vault security silently?",
+        obj3MethodOptions: [
+          { value: "duplicado", label: "Cloned the guard's keycard at the main vault door." },
+          { value: "bypass", label: "Activated thermal bypass with Key #M-02 and rebooted Camera C-04 from the basement duct." },
+          { value: "ventana", label: "Exited through the second-floor window during the storm." }
+        ],
+        obj3ProofLabel: "3. Which physical evidence incriminates them at the scene?",
+        obj3ProofOptions: [
+          { value: "ticket", label: "The Malbec Reserve bar receipt." },
+          { value: "pasta", label: "Blue thermal paste on the vault grille + Key #M-02 sign-out log." },
+          { value: "garita", label: "The rear guardhouse entry log." }
+        ],
+        obj3Btn: "Close Case File #01",
+        obj3Wrong: "Check EV-04 and EV-05: the thief signed out a specific sensor key and left a technical chemical trace on the grille.",
+        solvedTitle: "Case File #01 Closed!",
+        solvedSub: "Bruno Castellanos used Key #M-02 and the basement service duct to empty the vault in 4 minutes.",
+        solvedText: "At 9:40 p.m., Bruno signed out sensor master key #M-02. At 9:57 p.m. he texted that basement power was normal—disproving his own alibi. At 10:03 p.m. he rebooted Camera C-04, crawled through the basement service duct, triggered the thermal bypass at 10:04 p.m., and took the watch at exactly 10:06 p.m., leaving blue thermal paste on the inner grille."
+      }
+    };
+
+    const CASE1_SUSPECTS = [
+      {
+        id: "clara",
+        initials: "CM",
+        accent: "#d4a359",
+        name: "Clara Mendoza",
+        role: { es: "Curadora y tasadora", en: "Chief Curator & Appraiser" },
+        motive: {
+          es: "El dueño recortó su comisión de subasta al 2 % esa misma tarde.",
+          en: "The owner cut her auction commission down to 2% that afternoon."
+        },
+        alibi: {
+          es: "\"Estuve recibiendo invitados VIP en recepción de 9:30 a 10:15 p. m., y a las 10:18 p. m. subí al baño del segundo piso.\"",
+          en: "\"I greeted VIP guests at reception from 9:30 to 10:15 p.m., then went to the second-floor restroom at 10:18 p.m.\""
+        }
+      },
+      {
+        id: "tomas",
+        initials: "TH",
+        accent: "#3d9970",
+        name: "Tomás Herrera",
+        role: { es: "Jefe de seguridad nocturna", en: "Night Security Chief" },
+        motive: {
+          es: "Arrastra deudas urgentes de juego y conoce los códigos de guardia.",
+          en: "Has urgent gambling debts and knows all guard patrol codes."
+        },
+        alibi: {
+          es: "\"A las 10:00 p. m. salí al patio trasero a hacer mi ronda y a las 10:12 p. m. tomé café con el guardia en la garita.\"",
+          en: "\"At 10:00 p.m. I patrolled the back patio and at 10:12 p.m. I had coffee with the gate guard.\""
+        }
+      },
+      {
+        id: "valeria",
+        initials: "VS",
+        accent: "#8b7ec8",
+        name: "Valeria Solís",
+        role: { es: "Coleccionista privada", en: "Private Collector" },
+        motive: {
+          es: "Perdió la puja por este reloj hace dos años e intentó comprarlo por fuera antes de la gala.",
+          en: "Lost the bid for this watch two years ago and tried to buy it privately before tonight."
+        },
+        alibi: {
+          es: "\"No me moví de la barra del salón entre las 9:45 y las 10:25 p. m.; pedí dos copas y pagué con mi tarjeta.\"",
+          en: "\"I never left the main lounge bar between 9:45 and 10:25 p.m.; I ordered two glasses and paid by card.\""
+        }
+      },
+      {
+        id: "bruno",
+        initials: "BC",
+        accent: "#c94a4a",
+        name: "Bruno Castellanos",
+        role: { es: "Técnico de climatización y sensores", en: "HVAC & Sensor Technician" },
+        motive: {
+          es: "Contactado en secreto por un comprador extranjero para extraer la pieza antes de las 10:30 p. m.",
+          en: "Secretly hired by an overseas buyer to extract the watch before the 10:30 p.m. bidding."
+        },
+        alibi: {
+          es: "\"Bajé al sótano a las 9:55 p. m. porque hubo un bajón eléctrico y me quedé revisando generadores hasta las 10:28 p. m.\"",
+          en: "\"I went down to the basement at 9:55 p.m. due to a power dip and stayed by the generators until 10:28 p.m.\""
+        }
+      }
+    ];
+
+    const CASE1_EVIDENCE = [
+      {
+        id: "c1_sensors",
+        code: "EV-01",
+        title: { es: "Registro de Alarma y Sensores de Bóveda", en: "Vault Alarm & Sensor Log" },
+        summary: { es: "Telemetría interna de la vitrina y panel secundario.", en: "Internal display case telemetry and secondary panel." }
+      },
+      {
+        id: "c1_access",
+        code: "EV-02",
+        title: { es: "Tarjetas Magnéticas y Cámara C-04", en: "Keycard Logs & Camera C-04" },
+        summary: { es: "Lectores de puerta y estado de video del pasillo.", en: "Door badge readers and hallway video feed status." }
+      },
+      {
+        id: "c1_bar_chat",
+        code: "EV-03",
+        title: { es: "Ticket de Barra y Mensajes Internos", en: "Bar Receipt & Internal Messages" },
+        summary: { es: "Cobro con tarjeta en barra y chat de guardia.", en: "Card charge at the bar and staff radio/text log." }
+      },
+      {
+        id: "c1_keylog",
+        code: "EV-04",
+        title: { es: "Bitácora de Llave Maestra #M-02", en: "Master Sensor Key #M-02 Log" },
+        summary: { es: "Retiro de herramientas y manual del fabricante.", en: "Tool cabinet sign-out and manufacturer note." }
+      },
+      {
+        id: "c1_forensics",
+        code: "EV-05",
+        title: { es: "Informe Forense y Plano del Ducto", en: "Forensic Report & Duct Blueprint" },
+        summary: { es: "Inspección de la rejilla interior de la bóveda.", en: "Inspection of the inner vault ventilation grille." }
+      }
+    ];
+
+    const CASE1_HINTS = {
+      es: [
+        "Pista 1: En EV-01 el corte dura de 10:04 a 10:08 p. m., pero el sensor de peso de la vitrina marca exactamente cuándo desapareció el reloj.",
+        "Pista 2: En EV-03, compara el mensaje de Bruno a las 9:57 p. m. con la excusa de su coartada de las 9:55 p. m.",
+        "Pista 3: En EV-04 y EV-05 verás quién retiró la llave #M-02 y qué material técnico dejó en la rejilla del ducto."
+      ],
+      en: [
+        "Hint 1: In EV-01 the outage spans 10:04 to 10:08 p.m., but the display weight sensor pinpoints the exact minute the watch vanished.",
+        "Hint 2: In EV-03, compare Bruno's 9:57 p.m. text with his 9:55 p.m. alibi excuse.",
+        "Hint 3: In EV-04 and EV-05 you'll see who signed out Key #M-02 and what technical trace was left on the duct grille."
+      ]
+    };
+
     const state = {
       lang: ((navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en"),
       view: "home", // "home" | "game"
+      activeCase: "case0", // "case0" | "case1"
       tab: "suspects", // "suspects" | "evidence" | "verdict"
       suspectStatus: { camila: "unchecked", elena: "unchecked", mateo: "unchecked", lucas: "unchecked" },
       notes: { camila: "", elena: "", mateo: "", lucas: "" },
@@ -452,7 +684,20 @@
       verdictFeedback: null,
       solved: false,
       secondsElapsed: 0,
-      timerRunning: false
+      timerRunning: false,
+      case1Unlocked: false,
+      c1SuspectStatus: { clara: "unchecked", tomas: "unchecked", valeria: "unchecked", bruno: "unchecked" },
+      c1Notes: { clara: "", tomas: "", valeria: "", bruno: "" },
+      c1ReviewedEvidence: {},
+      c1OpenEvidenceId: "c1_sensors",
+      c1HintsRevealed: 0,
+      c1ObjectiveStep: 1, // 1, 2, 3, or 4 (solved)
+      c1Obj1: "",
+      c1Obj2: "",
+      c1Obj3: { suspect: "", method: "", proof: "" },
+      c1Feedback: null,
+      c1Solved: false,
+      c1SecondsElapsed: 0
     };
 
     try {
@@ -464,6 +709,16 @@
         if (parsed.notes) state.notes = parsed.notes;
         if (parsed.reviewedEvidence) state.reviewedEvidence = parsed.reviewedEvidence;
       }
+      const savedC1 = localStorage.getItem("bfh_case1_state_v1");
+      if (savedC1) {
+        const p1 = JSON.parse(savedC1);
+        if (p1.case1Unlocked) state.case1Unlocked = true;
+        if (p1.c1SuspectStatus) state.c1SuspectStatus = p1.c1SuspectStatus;
+        if (p1.c1Notes) state.c1Notes = p1.c1Notes;
+        if (p1.c1ReviewedEvidence) state.c1ReviewedEvidence = p1.c1ReviewedEvidence;
+        if (p1.c1ObjectiveStep) state.c1ObjectiveStep = p1.c1ObjectiveStep;
+        if (p1.c1Solved) state.c1Solved = true;
+      }
     } catch (e) {}
 
     function saveLocal() {
@@ -474,6 +729,14 @@
           notes: state.notes,
           reviewedEvidence: state.reviewedEvidence
         }));
+        localStorage.setItem("bfh_case1_state_v1", JSON.stringify({
+          case1Unlocked: state.case1Unlocked,
+          c1SuspectStatus: state.c1SuspectStatus,
+          c1Notes: state.c1Notes,
+          c1ReviewedEvidence: state.c1ReviewedEvidence,
+          c1ObjectiveStep: state.c1ObjectiveStep,
+          c1Solved: state.c1Solved
+        }));
       } catch (e) {}
     }
 
@@ -482,9 +745,14 @@
       if (timerInterval) clearInterval(timerInterval);
       state.timerRunning = true;
       timerInterval = setInterval(() => {
-        if (state.view === "game" && !state.solved) {
-          state.secondsElapsed += 1;
-          updateTimerUI();
+        if (state.view === "game") {
+          if (state.activeCase === "case0" && !state.solved) {
+            state.secondsElapsed += 1;
+            updateTimerUI();
+          } else if (state.activeCase === "case1" && !state.c1Solved) {
+            state.c1SecondsElapsed += 1;
+            updateTimerUI();
+          }
         }
       }, 1000);
     }
@@ -502,7 +770,7 @@
       if (state.view === "game") {
         badge.classList.remove("hidden");
         badge.classList.add("flex");
-        text.textContent = formatTime(state.secondsElapsed);
+        text.textContent = formatTime(state.activeCase === "case1" ? state.c1SecondsElapsed : state.secondsElapsed);
       } else {
         badge.classList.add("hidden");
         badge.classList.remove("flex");
@@ -612,16 +880,29 @@
               </div>
 
               <!-- Case 01 -->
-              <div class="bg-charcoal/80 border border-white/10 hover:border-white/25 rounded-2xl p-6 flex flex-col justify-between space-y-5 transition-all duration-300">
+              <div class="bg-charcoal/90 border ${state.case1Unlocked ? "border-emeraldfox/50" : "border-white/15 hover:border-amberfox/40"} rounded-2xl p-6 flex flex-col justify-between space-y-5 transition-all duration-300">
                 <div class="space-y-2">
-                  <span class="inline-block px-2 py-0.5 rounded bg-white/10 text-taupe text-[11px] font-mono font-semibold">${t.case1Badge}</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-block px-2 py-0.5 rounded ${state.case1Unlocked ? "bg-emeraldfox/20 text-emeraldfox" : "bg-amberfox/15 text-amberfox"} text-[11px] font-mono font-semibold">${state.case1Unlocked ? CASE1_COPY[state.lang].unlockedBadge : t.case1Badge}</span>
+                  </div>
                   <h3 class="font-serif text-lg font-bold text-ivory">${t.case1Title}</h3>
                   <p class="text-xs font-mono text-taupe">${t.case1Meta}</p>
                   <p class="text-sm text-taupe leading-relaxed">${t.case1Desc}</p>
                 </div>
-                <button id="openWaitlistBtn" type="button" class="w-full py-2.5 rounded-xl bg-slatecard border border-white/15 text-ivory font-medium text-sm hover:border-amberfox/50 transition">
-                  ${t.notifyBtn}
-                </button>
+                ${state.case1Unlocked ? `
+                  <button id="playCase1Btn" type="button" class="w-full py-2.5 rounded-xl bg-emeraldfox text-obsidian font-semibold text-sm hover:bg-emeraldfox/90 transition">
+                    ${CASE1_COPY[state.lang].playCase1Btn}
+                  </button>
+                ` : `
+                  <div class="space-y-2">
+                    <button id="openCase1ActionBtn" type="button" class="w-full py-2.5 rounded-xl bg-slatecard border border-amberfox/40 text-ivory font-semibold text-sm hover:bg-amberfox hover:text-obsidian transition">
+                      ${KUNFUPAY_APPROVED ? CASE1_COPY[state.lang].buyCta : CASE1_COPY[state.lang].waitlistCta}
+                    </button>
+                    <button id="openUnlockCase1Btn" type="button" class="w-full py-2 rounded-xl text-xs font-mono text-amberfox hover:text-ivory underline transition">
+                      ${CASE1_COPY[state.lang].haveCodeBtn}
+                    </button>
+                  </div>
+                `}
               </div>
             </div>
           </div>
@@ -789,6 +1070,355 @@
         `;
       }
       return "";
+    }
+
+
+    function renderCase1EvidenceDetail(evId) {
+      const L = state.lang;
+      const hi = (key) => state.highlightedRows[key] ? "bg-amberfox/20 border-l-2 border-amberfox text-ivory" : "hover:bg-white/5";
+
+      if (evId === "c1_sensors") {
+        const rows = [
+          { k: "c1s1", t: "09:58 p. m.", m: L === "es" ? "Bóveda sellada • Sensor puerta ACTIVO • 18.0 °C" : "Vault sealed • Door sensor ACTIVE • 18.0 °C" },
+          { k: "c1s2", t: "10:04 p. m.", m: L === "es" ? "Corte eléctrico panel secundario • Bypass térmico (4 min)" : "Secondary panel outage • Thermal bypass (4 min)" },
+          { k: "c1s3", t: "10:06 p. m.", m: L === "es" ? "ALERTA SILENCIOSA: Peso vitrina Péndulo = 0.0 kg" : "SILENT ALERT: Display case weight = 0.0 kg" },
+          { k: "c1s4", t: "10:08 p. m.", m: L === "es" ? "Energía restablecida • Puerta principal nunca fue abierta" : "Power restored • Main door never opened" }
+        ];
+        return `
+          <div class="bg-obsidian border border-white/10 rounded-xl p-4 space-y-2 font-mono text-xs">
+            <p class="text-[11px] text-amberfox uppercase">${L === "es" ? "Toca cualquier línea para marcarla como pista" : "Tap any row to highlight a clue"}</p>
+            ${rows.map(r => `
+              <button type="button" data-row="${r.k}" class="w-full text-left p-2 rounded-lg transition flex gap-3 ${hi(r.k)}">
+                <span class="text-amberfox shrink-0 font-semibold">${r.t}</span>
+                <span class="text-ivory/90">${r.m}</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      if (evId === "c1_access") {
+        const rows = [
+          { k: "c1a1", t: "09:54 p. m.", m: L === "es" ? "Bruno Castellanos (#T-09) -> Pasillo Sótano" : "Bruno Castellanos (#T-09) -> Basement Hall" },
+          { k: "c1a2", t: "09:57 p. m.", m: L === "es" ? "Clara Mendoza (#C-02) -> Recepción VIP" : "Clara Mendoza (#C-02) -> VIP Reception" },
+          { k: "c1a3", t: "10:01 p. m.", m: L === "es" ? "Tomás Herrera (#S-01) -> Sale al patio trasero" : "Tomás Herrera (#S-01) -> Exits to rear patio" },
+          { k: "c1a4", t: "10:03 p. m.", m: L === "es" ? "Cámara Bóveda C-04: SIN SEÑAL (10:03 - 10:08 p. m.)" : "Vault Camera C-04: NO SIGNAL (10:03 - 10:08 p.m.)" },
+          { k: "c1a5", t: "10:11 p. m.", m: L === "es" ? "Tomás Herrera regresa por puerta trasera (confirmado garita)" : "Tomás Herrera returns via rear door (gate confirmed)" },
+          { k: "c1a6", t: "10:19 p. m.", m: L === "es" ? "Clara Mendoza (#C-02) -> Baño 2.º piso" : "Clara Mendoza (#C-02) -> 2nd Floor Restroom" }
+        ];
+        return `
+          <div class="cctv-frame rounded-xl p-4 space-y-2 font-mono text-xs">
+            <div class="flex items-center justify-between text-[11px] text-emeraldfox pb-1 border-b border-white/10">
+              <span>● LOG ACCESS & CCTV</span>
+              <span>CAM C-04</span>
+            </div>
+            ${rows.map(r => `
+              <button type="button" data-row="${r.k}" class="w-full text-left p-2 rounded-lg transition flex gap-3 ${hi(r.k)}">
+                <span class="text-emeraldfox shrink-0 font-semibold">${r.t}</span>
+                <span class="text-ivory/90">${r.m}</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      if (evId === "c1_bar_chat") {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="paper-receipt rounded-xl p-4 font-mono text-xs space-y-2 shadow">
+              <p class="font-bold border-b border-black/20 pb-1">TICKET BARRA #4412 • VALERIA SOLÍS</p>
+              <button type="button" data-row="c1b1" class="w-full text-left p-1.5 rounded ${state.highlightedRows["c1b1"] ? "bg-amber-300/60" : "hover:bg-black/5"}">09:52 p. m. — 1x Malbec Reserva</button>
+              <button type="button" data-row="c1b2" class="w-full text-left p-1.5 rounded font-bold ${state.highlightedRows["c1b2"] ? "bg-amber-300/60" : "hover:bg-black/5"}">10:07 p. m. — 1x Malbec Reserva (Pago tarjeta en barra con firma)</button>
+            </div>
+            <div class="bg-obsidian border border-white/10 rounded-xl p-4 font-mono text-xs space-y-2">
+              <p class="text-[11px] text-amberfox uppercase">CHAT INTERNO MANTENIMIENTO</p>
+              <button type="button" data-row="c1c1" class="w-full text-left p-2 rounded-lg ${hi("c1c1")}">
+                <span class="text-taupe">09:56 p. m. Tomás:</span> "¿Hubo bajón eléctrico?"
+              </button>
+              <button type="button" data-row="c1c2" class="w-full text-left p-2 rounded-lg ${hi("c1c2")}">
+                <span class="text-crimsonfox font-semibold">09:57 p. m. Bruno:</span> "${L === "es" ? "No, todo estable en el sótano. Voy a revisar el cuadro B igual." : "No, power is steady in the basement. Checking panel B anyway."}"
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (evId === "c1_keylog") {
+        return `
+          <div class="napkin-note rounded-xl p-4 space-y-2.5 text-xs sm:text-sm font-mono">
+            <p class="font-bold uppercase tracking-wider text-xs">${L === "es" ? "BITÁCORA DE CAJA DE HERRAMIENTAS" : "TOOL CABINET LOG"}</p>
+            <button type="button" data-row="c1k1" class="w-full text-left p-2 rounded ${state.highlightedRows["c1k1"] ? "bg-amber-300/60" : "hover:bg-black/5"}">
+              09:40 p. m. — ${L === "es" ? "Retiro: Llave Maestra de Sensores #M-02. Firma: Bruno Castellanos (Motivo: calibrar humedad)." : "Checked out: Master Sensor Key #M-02. Signed: Bruno Castellanos (Reason: humidity calibration)."}
+            </button>
+            <p class="text-xs italic opacity-85 border-t border-black/15 pt-2">
+              ${L === "es"
+                ? "Nota técnica del fabricante: El bypass térmico desactiva la alarma magnética durante 4 minutos si se reinicia el módulo C-04 simultáneamente."
+                : "Manufacturer note: Thermal bypass mutes the magnetic alarm for 4 minutes when Camera Module C-04 is rebooted simultaneously."}
+            </p>
+          </div>
+        `;
+      }
+
+      if (evId === "c1_forensics") {
+        return `
+          <div class="bg-obsidian border border-crimsonfox/30 rounded-xl p-4 space-y-2.5 text-xs sm:text-sm">
+            <p class="font-mono text-xs text-crimsonfox uppercase">${L === "es" ? "INFORME FORENSE • REJILLA INTERIOR" : "FORENSIC REPORT • INNER GRILLE"}</p>
+            <button type="button" data-row="c1f1" class="w-full text-left p-2.5 rounded-lg transition ${hi("c1f1")}">
+              ${L === "es"
+                ? "1. El ducto técnico del sótano conecta directo con la cámara tras la vitrina de la bóveda (sin lector de tarjeta en ese extremo)."
+                : "1. The basement service duct connects straight into the chamber behind the vault display (no badge reader on that end)."}
+            </button>
+            <button type="button" data-row="c1f2" class="w-full text-left p-2.5 rounded-lg transition ${hi("c1f2")}">
+              ${L === "es"
+                ? "2. Se hallaron restos frescos de pasta térmica azul en los tornillos de la rejilla, idéntica a la del maletín de climatización."
+                : "2. Fresh blue thermal paste was found on the grille screws, matching the HVAC technician's toolkit."}
+            </button>
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    function renderCase1Game() {
+      const L = state.lang;
+      const t = COPY[L];
+      const c1 = CASE1_COPY[L];
+      const reviewedCount = Object.values(state.c1ReviewedEvidence).filter(Boolean).length;
+
+      const tabBtnClass = (name) => state.tab === name
+        ? "flex-1 py-2.5 text-xs sm:text-sm font-semibold rounded-xl bg-amberfox text-obsidian transition"
+        : "flex-1 py-2.5 text-xs sm:text-sm font-medium rounded-xl text-taupe hover:text-ivory transition";
+
+      let bodyHtml = "";
+
+      if (state.tab === "suspects") {
+        bodyHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${CASE1_SUSPECTS.map(s => {
+              const st = state.c1SuspectStatus[s.id];
+              const borderClass = st === "suspect" ? "border-crimsonfox/70" : st === "cleared" ? "border-emeraldfox/50 opacity-75" : "border-white/10";
+              return `
+                <div class="bg-charcoal border ${borderClass} rounded-2xl overflow-hidden flex flex-col">
+                  <div class="flex items-center gap-3.5 p-4 border-b border-white/5">
+                    <div class="w-14 h-14 rounded-xl flex items-center justify-center font-serif text-lg font-bold text-obsidian shrink-0 shadow" style="background: ${s.accent}">${s.initials}</div>
+                    <div class="min-w-0">
+                      <h3 class="font-serif text-base font-bold text-ivory truncate">${s.name}</h3>
+                      <p class="text-xs text-amberfox">${s.role[L]}</p>
+                    </div>
+                  </div>
+                  <div class="p-4 space-y-2.5 text-xs flex-1">
+                    <p class="text-taupe leading-relaxed"><strong class="text-ivory/90">${t.motiveLabel}</strong> ${s.motive[L]}</p>
+                    <p class="text-ivory/85 leading-relaxed bg-obsidian/70 p-2.5 rounded-lg border border-white/5 italic">${s.alibi[L]}</p>
+                    <div class="flex gap-1.5 pt-1">
+                      <button type="button" data-c1-suspect="${s.id}" data-status="unchecked" class="flex-1 py-1.5 rounded-lg border text-[11px] font-medium transition ${st === "unchecked" ? "bg-white/15 border-white/30 text-ivory" : "border-white/10 text-taupe"}">${t.statusUnchecked}</button>
+                      <button type="button" data-c1-suspect="${s.id}" data-status="suspect" class="flex-1 py-1.5 rounded-lg border text-[11px] font-medium transition ${st === "suspect" ? "bg-crimsonfox/25 border-crimsonfox text-red-200" : "border-white/10 text-taupe"}">${t.statusSuspect}</button>
+                      <button type="button" data-c1-suspect="${s.id}" data-status="cleared" class="flex-1 py-1.5 rounded-lg border text-[11px] font-medium transition ${st === "cleared" ? "bg-emeraldfox/25 border-emeraldfox text-emerald-200" : "border-white/10 text-taupe"}">${t.statusCleared}</button>
+                    </div>
+                    <textarea data-c1-note="${s.id}" rows="2" placeholder="${t.notesPlaceholder}" class="w-full mt-1 bg-obsidian border border-white/10 rounded-lg p-2 text-xs text-ivory placeholder-taupe/60 focus:outline-none focus:border-amberfox/60">${state.c1Notes[s.id] || ""}</textarea>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (state.tab === "evidence") {
+        bodyHtml = `
+          <div class="space-y-3">
+            ${CASE1_EVIDENCE.map(ev => {
+              const isOpen = state.c1OpenEvidenceId === ev.id;
+              const isDone = !!state.c1ReviewedEvidence[ev.id];
+              return `
+                <div class="bg-charcoal border ${isOpen ? "border-amberfox/50" : "border-white/10"} rounded-2xl overflow-hidden">
+                  <button type="button" data-c1-toggle-ev="${ev.id}" class="w-full p-4 flex items-center justify-between gap-3 text-left">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amberfox/15 text-amberfox">${ev.code}</span>
+                        ${isDone ? `<span class="text-[11px] font-mono text-emeraldfox">✓ ${t.reviewedDone}</span>` : ""}
+                      </div>
+                      <h3 class="font-serif text-base font-bold text-ivory mt-1">${ev.title[L]}</h3>
+                      <p class="text-xs text-taupe">${ev.summary[L]}</p>
+                    </div>
+                    <span class="text-taupe text-lg shrink-0">${isOpen ? "−" : "+"}</span>
+                  </button>
+                  ${isOpen ? `
+                    <div class="px-4 pb-4 space-y-3 border-t border-white/5 pt-3">
+                      ${renderCase1EvidenceDetail(ev.id)}
+                      <div class="flex justify-end pt-1">
+                        <button type="button" data-c1-mark-ev="${ev.id}" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border transition ${isDone ? "bg-emeraldfox/20 border-emeraldfox text-emerald-200" : "bg-slatecard border-white/15 text-ivory hover:border-amberfox/50"}">
+                          ${isDone ? `✓ ${t.reviewedDone}` : t.markReviewed}
+                        </button>
+                      </div>
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (state.tab === "verdict") {
+        if (state.c1Solved) {
+          bodyHtml = `
+            <div class="bg-charcoal border border-emeraldfox/50 rounded-2xl p-5 sm:p-6 space-y-4">
+              <div class="space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emeraldfox/20 text-emeraldfox text-xs font-mono font-semibold">${t.timeLabel} ${formatTime(state.c1SecondsElapsed)}</span>
+                <h2 class="font-serif text-2xl font-bold text-ivory">${c1.solvedTitle}</h2>
+                <p class="text-sm text-amberfox">${c1.solvedSub}</p>
+              </div>
+              <p class="text-sm text-ivory/90 leading-relaxed bg-obsidian/70 p-4 rounded-xl border border-white/10">${c1.solvedText}</p>
+              <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <button id="c1ShareBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-amberfox text-obsidian font-semibold text-sm hover:bg-amberfox/90 transition">${t.shareBtn}</button>
+                <button id="c1ReplayBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-slatecard border border-white/15 text-ivory font-semibold text-sm hover:bg-white/10 transition">${t.replayBtn}</button>
+              </div>
+            </div>
+          `;
+        } else {
+          const step = state.c1ObjectiveStep;
+          bodyHtml = `
+            <div class="bg-charcoal border border-white/10 rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-taupe">${c1.objProgressLabel}</span>
+                <span class="text-amberfox">${Math.min(step - 1, 3)} / 3</span>
+              </div>
+              <div class="flex gap-2">
+                <div class="h-1.5 flex-1 rounded-full ${step > 1 ? "bg-emeraldfox" : "bg-amberfox"}"></div>
+                <div class="h-1.5 flex-1 rounded-full ${step > 2 ? "bg-emeraldfox" : step === 2 ? "bg-amberfox" : "bg-white/10"}"></div>
+                <div class="h-1.5 flex-1 rounded-full ${step > 3 ? "bg-emeraldfox" : step === 3 ? "bg-amberfox" : "bg-white/10"}"></div>
+              </div>
+
+              ${step === 1 ? `
+                <form id="c1Obj1Form" class="space-y-3 pt-1">
+                  <h3 class="font-serif text-lg font-bold text-ivory">${c1.obj1Title}</h3>
+                  <p class="text-xs sm:text-sm text-taupe">${c1.obj1Desc}</p>
+                  <select id="c1Obj1Select" class="w-full bg-obsidian border border-white/15 rounded-xl p-3 text-sm text-ivory focus:outline-none focus:border-amberfox">
+                    <option value="">${t.selectPlaceholder}</option>
+                    ${c1.obj1Options.map(o => `<option value="${o.value}" ${state.c1Obj1 === o.value ? "selected" : ""}>${o.label}</option>`).join("")}
+                  </select>
+                  ${state.c1Feedback ? `<div class="p-3 rounded-xl bg-crimsonfox/15 border border-crimsonfox/40 text-xs text-red-200">${state.c1Feedback}</div>` : ""}
+                  <button type="submit" class="w-full py-3 rounded-xl bg-amberfox text-obsidian font-semibold text-sm">${c1.obj1Btn}</button>
+                </form>
+              ` : step === 2 ? `
+                <form id="c1Obj2Form" class="space-y-3 pt-1">
+                  <div class="p-2.5 rounded-lg bg-emeraldfox/15 border border-emeraldfox/40 text-xs text-emerald-200">✓ ${c1.obj1Title}: 10:06 p. m.</div>
+                  <h3 class="font-serif text-lg font-bold text-ivory">${c1.obj2Title}</h3>
+                  <p class="text-xs sm:text-sm text-taupe">${c1.obj2Desc}</p>
+                  <select id="c1Obj2Select" class="w-full bg-obsidian border border-white/15 rounded-xl p-3 text-sm text-ivory focus:outline-none focus:border-amberfox">
+                    <option value="">${t.selectPlaceholder}</option>
+                    ${c1.obj2Options.map(o => `<option value="${o.value}" ${state.c1Obj2 === o.value ? "selected" : ""}>${o.label}</option>`).join("")}
+                  </select>
+                  ${state.c1Feedback ? `<div class="p-3 rounded-xl bg-crimsonfox/15 border border-crimsonfox/40 text-xs text-red-200">${state.c1Feedback}</div>` : ""}
+                  <button type="submit" class="w-full py-3 rounded-xl bg-amberfox text-obsidian font-semibold text-sm">${c1.obj2Btn}</button>
+                </form>
+              ` : `
+                <form id="c1Obj3Form" class="space-y-3 pt-1">
+                  <div class="p-2.5 rounded-lg bg-emeraldfox/15 border border-emeraldfox/40 text-xs text-emerald-200 space-y-0.5">
+                    <p>✓ ${c1.obj1Title}: 10:06 p. m.</p>
+                    <p>✓ ${c1.obj2Title}</p>
+                  </div>
+                  <h3 class="font-serif text-lg font-bold text-ivory">${c1.obj3Title}</h3>
+                  <p class="text-xs sm:text-sm text-taupe">${c1.obj3Desc}</p>
+                  <div class="space-y-1.5">
+                    <label class="block text-xs font-semibold text-ivory">${c1.obj3SuspectLabel}</label>
+                    <select id="c1SuspectSel" class="w-full bg-obsidian border border-white/15 rounded-xl p-3 text-sm text-ivory">
+                      <option value="">${t.selectPlaceholder}</option>
+                      ${CASE1_SUSPECTS.map(s => `<option value="${s.id}" ${state.c1Obj3.suspect === s.id ? "selected" : ""}>${s.name}</option>`).join("")}
+                    </select>
+                  </div>
+                  <div class="space-y-1.5">
+                    <label class="block text-xs font-semibold text-ivory">${c1.obj3MethodLabel}</label>
+                    <select id="c1MethodSel" class="w-full bg-obsidian border border-white/15 rounded-xl p-3 text-sm text-ivory">
+                      <option value="">${t.selectPlaceholder}</option>
+                      ${c1.obj3MethodOptions.map(o => `<option value="${o.value}" ${state.c1Obj3.method === o.value ? "selected" : ""}>${o.label}</option>`).join("")}
+                    </select>
+                  </div>
+                  <div class="space-y-1.5">
+                    <label class="block text-xs font-semibold text-ivory">${c1.obj3ProofLabel}</label>
+                    <select id="c1ProofSel" class="w-full bg-obsidian border border-white/15 rounded-xl p-3 text-sm text-ivory">
+                      <option value="">${t.selectPlaceholder}</option>
+                      ${c1.obj3ProofOptions.map(o => `<option value="${o.value}" ${state.c1Obj3.proof === o.value ? "selected" : ""}>${o.label}</option>`).join("")}
+                    </select>
+                  </div>
+                  ${state.c1Feedback ? `<div class="p-3 rounded-xl bg-crimsonfox/15 border border-crimsonfox/40 text-xs text-red-200">${state.c1Feedback}</div>` : ""}
+                  <button type="submit" class="w-full py-3 rounded-xl bg-amberfox text-obsidian font-semibold text-sm">${c1.obj3Btn}</button>
+                </form>
+              `}
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <section class="pt-5 space-y-5 max-w-4xl mx-auto">
+          <div class="flex items-center justify-between">
+            <button id="backHomeBtn" type="button" class="text-xs text-taupe hover:text-ivory transition">${t.backHome}</button>
+            <button id="openHintBtn" type="button" class="px-3 py-1 rounded-full bg-slatecard border border-amberfox/30 text-amberfox text-xs font-medium hover:bg-amberfox/15 transition">
+              💡 ${t.hintBtn} (${state.c1HintsRevealed}/3)
+            </button>
+          </div>
+          <div class="bg-charcoal border border-amberfox/25 rounded-2xl p-4 space-y-1.5">
+            <p class="text-[11px] font-mono text-amberfox uppercase tracking-wider">${c1.headerTag}</p>
+            <h1 class="font-serif text-xl font-bold text-ivory">${c1.title}</h1>
+            <p class="text-xs sm:text-sm text-taupe leading-relaxed">${c1.brief}</p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono text-taupe">
+              <span>${L === "es" ? "PROGRESO DE EVIDENCIAS" : "EVIDENCE PROGRESS"}</span>
+              <span class="text-amberfox">${reviewedCount} / 5 ${t.reviewedLabel}</span>
+            </div>
+            <div class="h-1.5 w-full bg-charcoal rounded-full overflow-hidden border border-white/5">
+              <div class="h-full bg-amberfox transition-all duration-300 rounded-full" style="width: ${(reviewedCount / 5) * 100}%"></div>
+            </div>
+          </div>
+          <div class="flex gap-1.5 p-1.5 bg-charcoal border border-white/10 rounded-2xl shadow-inner">
+            <button type="button" data-tab="suspects" class="${tabBtnClass("suspects")}">${t.tabSuspects} (4)</button>
+            <button type="button" data-tab="evidence" class="${tabBtnClass("evidence")}">${t.tabEvidence} (${reviewedCount}/5)</button>
+            <button type="button" data-tab="verdict" class="${tabBtnClass("verdict")}">${L === "es" ? "Objetivos" : "Objectives"} (${Math.min(state.c1ObjectiveStep - 1, 3)}/3)</button>
+          </div>
+          ${bodyHtml}
+        </section>
+      `;
+    }
+
+    function openCase1UnlockModal() {
+      const L = state.lang;
+      const t = COPY[L];
+      const c1 = CASE1_COPY[L];
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-lg font-bold text-ivory">${c1.unlockTitle}</h3>
+            <button type="button" id="closeModalBtn" class="text-xs text-taupe hover:text-ivory">${t.closeModal}</button>
+          </div>
+          <p class="text-sm text-taupe leading-relaxed">${c1.unlockDesc}</p>
+          <form id="unlockCase1Form" class="space-y-3">
+            <input id="case1CodeInput" type="text" required placeholder="${c1.unlockPlaceholder}" class="w-full bg-obsidian border border-white/15 rounded-xl p-3 text-sm font-mono uppercase text-ivory placeholder-taupe/60 focus:outline-none focus:border-amberfox" />
+            <p id="unlockErrMsg" class="hidden text-xs text-red-300"></p>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-amberfox text-obsidian font-semibold text-sm">${c1.unlockBtn}</button>
+          </form>
+        </div>
+      `);
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      document.getElementById("unlockCase1Form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = (document.getElementById("case1CodeInput").value || "").trim().toUpperCase();
+        const err = document.getElementById("unlockErrMsg");
+        if (code === CASE1_ACCESS_CODE) {
+          state.case1Unlocked = true;
+          state.activeCase = "case1";
+          state.view = "game";
+          state.tab = "suspects";
+          saveLocal();
+          closeModal();
+          startTimer();
+          render();
+          showToast(c1.unlockSuccess);
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: "/caso-01-desbloqueado", title: "Desbloqueo Caso 01", event: true });
+          }
+        } else {
+          err.textContent = c1.unlockInvalid;
+          err.classList.remove("hidden");
+        }
+      });
     }
 
     function renderGame() {
@@ -971,7 +1601,9 @@
     function openHintModal() {
       const L = state.lang;
       const t = COPY[L];
-      const list = HINTS[L].slice(0, state.hintsRevealed);
+      const isC1 = state.activeCase === "case1";
+      const hintCount = isC1 ? state.c1HintsRevealed : state.hintsRevealed;
+      const list = (isC1 ? CASE1_HINTS[L] : HINTS[L]).slice(0, hintCount);
       openModal(`
         <div class="space-y-4">
           <div class="flex items-center justify-between">
@@ -981,7 +1613,7 @@
           <div class="space-y-2.5">
             ${list.length === 0 ? `<p class="text-sm text-taupe">${L === "es" ? "Aún no has pedido pistas." : "No hints revealed yet."}</p>` : list.map(h => `<div class="p-3 rounded-xl bg-obsidian border border-amberfox/30 text-xs sm:text-sm text-ivory/90">${h}</div>`).join("")}
           </div>
-          ${state.hintsRevealed < 3 ? `
+          ${hintCount < 3 ? `
             <button type="button" id="revealHintBtn" class="w-full py-2.5 rounded-xl bg-amberfox text-obsidian font-semibold text-sm">${t.hintNext}</button>
           ` : `<p class="text-xs text-taupe text-center">${t.noMoreHints}</p>`}
         </div>
@@ -990,7 +1622,8 @@
       const revBtn = document.getElementById("revealHintBtn");
       if (revBtn) {
         revBtn.addEventListener("click", () => {
-          state.hintsRevealed += 1;
+          if (isC1) state.c1HintsRevealed += 1;
+          else state.hintsRevealed += 1;
           openHintModal();
           render();
         });
@@ -1061,19 +1694,37 @@
       renderLangButtons();
       updateTimerUI();
       const root = document.getElementById("appRoot");
-      root.innerHTML = state.view === "home" ? renderHome() : renderGame();
+      if (state.view === "home") {
+        root.innerHTML = renderHome();
+      } else {
+        root.innerHTML = state.activeCase === "case1" ? renderCase1Game() : renderGame();
+      }
       attachListeners();
     }
 
     function attachListeners() {
       const startBtn = document.getElementById("startPilotBtn");
-      if (startBtn) startBtn.addEventListener("click", () => { state.view = "game"; startTimer(); render(); if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "/caso-piloto", title: "Abrio Caso Piloto", event: true }); });
+      if (startBtn) startBtn.addEventListener("click", () => { state.activeCase = "case0"; state.view = "game"; startTimer(); render(); if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "/caso-piloto", title: "Abrio Caso Piloto", event: true }); });
 
       const case0Btn = document.getElementById("openCase0Btn");
-      if (case0Btn) case0Btn.addEventListener("click", () => { state.view = "game"; startTimer(); render(); if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "/caso-piloto", title: "Abrio Caso Piloto", event: true }); });
+      if (case0Btn) case0Btn.addEventListener("click", () => { state.activeCase = "case0"; state.view = "game"; startTimer(); render(); if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "/caso-piloto", title: "Abrio Caso Piloto", event: true }); });
 
-      const waitBtn = document.getElementById("openWaitlistBtn");
-      if (waitBtn) waitBtn.addEventListener("click", openWaitlistModal);
+      const case1ActionBtn = document.getElementById("openCase1ActionBtn");
+      if (case1ActionBtn) case1ActionBtn.addEventListener("click", () => {
+        if (KUNFUPAY_APPROVED) window.open(KUNFUPAY_CHECKOUT_URL, "_blank", "noopener");
+        else openWaitlistModal();
+      });
+
+      const unlockCase1Btn = document.getElementById("openUnlockCase1Btn");
+      if (unlockCase1Btn) unlockCase1Btn.addEventListener("click", openCase1UnlockModal);
+
+      const playCase1Btn = document.getElementById("playCase1Btn");
+      if (playCase1Btn) playCase1Btn.addEventListener("click", () => {
+        state.activeCase = "case1";
+        state.view = "game";
+        startTimer();
+        render();
+      });
 
       const backBtn = document.getElementById("backHomeBtn");
       if (backBtn) backBtn.addEventListener("click", () => { state.view = "home"; render(); });
@@ -1197,6 +1848,126 @@
       const nextCaseBtn = document.getElementById("nextCaseFromWinBtn");
       if (nextCaseBtn) nextCaseBtn.addEventListener("click", openWaitlistModal);
 
+
+      document.querySelectorAll("[data-c1-suspect]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.c1SuspectStatus[btn.getAttribute("data-c1-suspect")] = btn.getAttribute("data-status");
+          saveLocal();
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-c1-note]").forEach(area => {
+        area.addEventListener("input", () => {
+          state.c1Notes[area.getAttribute("data-c1-note")] = area.value;
+          saveLocal();
+        });
+      });
+
+      document.querySelectorAll("[data-c1-toggle-ev]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-c1-toggle-ev");
+          state.c1OpenEvidenceId = state.c1OpenEvidenceId === id ? null : id;
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-c1-mark-ev]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-c1-mark-ev");
+          state.c1ReviewedEvidence[id] = !state.c1ReviewedEvidence[id];
+          saveLocal();
+          render();
+        });
+      });
+
+      const c1Obj1Form = document.getElementById("c1Obj1Form");
+      if (c1Obj1Form) {
+        c1Obj1Form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = document.getElementById("c1Obj1Select").value;
+          state.c1Obj1 = val;
+          if (val === "10:06") {
+            state.c1ObjectiveStep = 2;
+            state.c1Feedback = null;
+            saveLocal();
+          } else {
+            state.c1Feedback = CASE1_COPY[state.lang].obj1Wrong;
+          }
+          render();
+        });
+      }
+
+      const c1Obj2Form = document.getElementById("c1Obj2Form");
+      if (c1Obj2Form) {
+        c1Obj2Form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = document.getElementById("c1Obj2Select").value;
+          state.c1Obj2 = val;
+          if (val === "bruno_msg") {
+            state.c1ObjectiveStep = 3;
+            state.c1Feedback = null;
+            saveLocal();
+          } else {
+            state.c1Feedback = CASE1_COPY[state.lang].obj2Wrong;
+          }
+          render();
+        });
+      }
+
+      const c1Obj3Form = document.getElementById("c1Obj3Form");
+      if (c1Obj3Form) {
+        c1Obj3Form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const s = document.getElementById("c1SuspectSel").value;
+          const m = document.getElementById("c1MethodSel").value;
+          const p = document.getElementById("c1ProofSel").value;
+          state.c1Obj3 = { suspect: s, method: m, proof: p };
+          if (s === "bruno" && m === "bypass" && p === "pasta") {
+            state.c1Solved = true;
+            state.c1ObjectiveStep = 4;
+            state.c1Feedback = null;
+            saveLocal();
+            if (window.goatcounter && window.goatcounter.count) {
+              window.goatcounter.count({ path: "/caso-01-resuelto", title: "Resolvio Caso 01", event: true });
+            }
+          } else {
+            state.c1Feedback = CASE1_COPY[state.lang].obj3Wrong;
+          }
+          render();
+        });
+      }
+
+      const c1ShareBtn = document.getElementById("c1ShareBtn");
+      if (c1ShareBtn) {
+        c1ShareBtn.addEventListener("click", () => {
+          const L = state.lang;
+          const text = L === "es"
+            ? `Resolví "El silencio de la bóveda" en ${formatTime(state.c1SecondsElapsed)} en Black Fox House. blackfoxhouse.com`
+            : `I solved "The Silence of the Vault" in ${formatTime(state.c1SecondsElapsed)} at Black Fox House. blackfoxhouse.com`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(() => {});
+          }
+          showToast(COPY[L].copiedMsg);
+        });
+      }
+
+      const c1ReplayBtn = document.getElementById("c1ReplayBtn");
+      if (c1ReplayBtn) {
+        c1ReplayBtn.addEventListener("click", () => {
+          state.c1Solved = false;
+          state.c1ObjectiveStep = 1;
+          state.c1Obj1 = "";
+          state.c1Obj2 = "";
+          state.c1Obj3 = { suspect: "", method: "", proof: "" };
+          state.c1Feedback = null;
+          state.c1SecondsElapsed = 0;
+          state.tab = "suspects";
+          saveLocal();
+          render();
+        });
+      }
+
       const replayBtn = document.getElementById("replayBtn");
       if (replayBtn) {
         replayBtn.addEventListener("click", () => {
@@ -1262,6 +2033,22 @@
 
     render();
     runSplash();
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("caso") === "01") {
+        setTimeout(() => {
+          dismissSplash();
+          if (state.case1Unlocked) {
+            state.activeCase = "case1";
+            state.view = "game";
+            startTimer();
+            render();
+          } else {
+            openCase1UnlockModal();
+          }
+        }, 500);
+      }
+    } catch (e) {}
   </script>
 </body>
 </html>
